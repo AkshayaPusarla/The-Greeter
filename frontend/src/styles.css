@@ -481,3 +481,12 @@ button:disabled{color:#405346!important;opacity:.8}
 .registry-status-stack{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .registry-status-stack>span{font-size:11px;font-weight:700;padding:6px 9px;border-radius:7px;white-space:nowrap}
 @media(max-width:800px){.registry-row{grid-template-columns:34px minmax(0,1fr)}.registry-route,.registry-status-stack{grid-column:2;align-items:flex-start}.registry-row .registry-name{grid-column:2}}
+
+.registry-review{width:100%;margin-top:5px;text-align:left}
+.registry-review summary{cursor:pointer;font-size:11px;font-weight:700;color:#294b35;padding:6px 0}
+.registry-review label{display:flex;flex-direction:column;align-items:stretch;gap:5px;font-size:11px;font-weight:600;color:#304737;margin:8px 0}
+.registry-review select,.registry-review textarea{width:100%;border:1px solid #cbd6c9;border-radius:7px;padding:8px;background:#fffefa;color:#1d3024;font:12px 'DM Sans',sans-serif}
+.registry-review textarea{min-height:54px;resize:vertical}
+.registry-review .registry-check{display:flex;flex-direction:row;align-items:center}
+.registry-review .registry-check input{width:16px;height:16px;accent-color:#365b49}
+.registry-review .primary{margin-top:7px}
