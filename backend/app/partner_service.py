@@ -36,12 +36,19 @@ def create_partner_request(db: Session, journey_id: int, payload):
         raise PartnerWorkflowError("A verified, eligible route with all required guest details is required.")
     if not route.get("verified"):
         raise PartnerWorkflowError("The partner route is not verified.")
+    registry = db.scalar(select(ResortRegistryEntry).where(
+        ResortRegistryEntry.resort_external_id == journey.reservation.resort.external_id))
+    if registry is None or registry.relationship_status != "active" or not (registry.relationship_evidence or "").strip():
+        raise PartnerWorkflowError("The resort/golf-partner commercial relationship is not confirmed with recorded evidence.")
+    desk_task_routes = {"request_form", "phone", "email", "member_desk"}
+    if route.get("route_type") not in desk_task_routes:
+        raise PartnerWorkflowError(
+            "This route does not create a partner desk request. Link routes, ballots and walk-up are handled through their own guest-facing or informational paths."
+        )
     if db.scalar(select(PartnerRequest).where(PartnerRequest.journey_id == journey_id,
         PartnerRequest.status.notin_(["declined", "confirmed"]))):
         raise PartnerWorkflowError("An active partner request already exists for this journey.")
-    registry = db.scalar(select(ResortRegistryEntry).where(
-        ResortRegistryEntry.resort_external_id == journey.reservation.resort.external_id))
-    if registry is None or not registry.active or not registry.verified or registry.route_type != route.get("route_type"):
+    if not registry.active or not registry.verified or registry.route_type != route.get("route_type"):
         raise PartnerWorkflowError("The verified resort registry no longer matches the journey route.")
     details = json.loads(journey.guest_details or "{}")
     guest = journey.reservation.guest
