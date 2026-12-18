@@ -1,6 +1,6 @@
 from datetime import datetime
 from typing import Literal
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 RelationshipStatus = Literal["unconfirmed", "active", "inactive"]
 
@@ -29,6 +29,12 @@ class ResortRegistryIn(BaseModel):
     active: bool = True
     verified: bool = False
     verification_notes: str | None = None
+
+    @model_validator(mode="after")
+    def require_evidence_for_active_relationship(self):
+        if self.relationship_status == "active" and not (self.relationship_evidence or "").strip():
+            raise ValueError("An active partnership requires recorded relationship evidence.")
+        return self
 
     @field_validator("operating_days")
     @classmethod
