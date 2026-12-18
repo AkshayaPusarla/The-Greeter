@@ -54,3 +54,4 @@ A ready_for_routing journey is only ready for a human-reviewed next step. This e
 - POST /api/v1/outreach/{message_id}/approve
 - POST /api/v1/outreach/{message_id}/simulate-send
 - POST /api/v1/journeys/{journey_id}/stop
+- GET /api/v1/journeys/{journey_id}/communication-audit
