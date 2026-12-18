@@ -108,7 +108,7 @@ def seed():
         db.flush()
 
         for index, item in enumerate(RESORTS):
-            verified = index != 8  # Keep one deliberately unverified/no-route entry for review scenarios.
+            verified = False  # Research classifications and partner route details are unconfirmed in the handbook appendix.
             db.add(ResortRegistryEntry(
                 resort_external_id=item["external_id"], resort_name=item["name"],
                 partner_name=item["partner"], timezone=item["timezone"], route_type=item["route"],
@@ -117,7 +117,7 @@ def seed():
                 required_fields=dump(["preferred_day", "preferred_time", "player_count"]),
                 eligibility_rules=dump({"min_players": 1, "max_players": 4}),
                 language="en", active=True, verified=verified,
-                verification_notes="Fictional demo registry entry; not a real partner integration.",
+                verification_notes="Unverified fictional demo configuration. Confirm the partner relationship, route and contact details before operational use.",
                 verified_at=(NOW - timedelta(days=30-index)) if verified else None,
             ))
 
