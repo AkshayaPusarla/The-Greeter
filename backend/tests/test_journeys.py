@@ -87,3 +87,97 @@ def test_cancellation_marks_journey_for_closure():
     journey = client.get("/api/v1/journeys/1").json()
     assert journey["status"] == "reservation_cancelled"
     assert journey["next_action"] == "close_cancelled_journey"
+
+ 
+def registry_payload(**overrides):
+    payload = {
+        "resort_external_id": "willow-cove",
+        "resort_name": "The Willow Cove Resort",
+        "partner_name": "Willow Golf Desk",
+        "timezone": "America/New_York",
+        "route_type": "request_form",
+        "contact_method": "url",
+        "contact_value": "https://demo.invalid/request",
+        "operating_days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opening_time": "07:00",
+        "closing_time": "18:00",
+        "required_fields": ["preferred_day", "preferred_time"],
+        "eligibility_rules": {"min_players": 1, "max_players": 4},
+        "language": "en",
+        "active": True,
+        "verified": True
+    }
+    payload.update(overrides)
+    return payload
+
+
+def create_journey():
+    response = client.post("/api/v1/reservations/events", json=event())
+    assert response.status_code == 202
+    return client.get("/api/v1/journeys").json()[0]["id"]
+
+
+def test_journey_route_resolution_persists_missing_fields_and_next_action():
+    journey_id = create_journey()
+    assert client.post("/api/v1/resort-registry", json=registry_payload()).status_code == 201
+    client.patch(f"/api/v1/journeys/{journey_id}", json={
+        "guest_details": {
+            "guest_name": "Olivia Bennett", "guest_email": "olivia@example.com",
+            "player_count": 2, "preferred_day": "Saturday"
+        }
+    })
+    response = client.post(f"/api/v1/journeys/{journey_id}/resolve-route", json={
+        "requested_at": "2026-12-21T10:00:00-05:00"
+    })
+    assert response.status_code == 200
+    journey = response.json()
+    assert journey["route_decision"]["decision"] == "route_selected"
+    assert journey["route_decision"]["route_type"] == "request_form"
+    assert journey["missing_fields"] == ["preferred_time"]
+    assert journey["status"] == "needs_guest_details"
+    assert journey["next_action"] == "request_missing_guest_details"
+
+
+def test_journey_route_resolution_requires_verified_registry():
+    journey_id = create_journey()
+    assert client.post("/api/v1/resort-registry", json=registry_payload(verified=False)).status_code == 201
+    response = client.post(f"/api/v1/journeys/{journey_id}/resolve-route", json={
+        "requested_at": "2026-12-21T10:00:00-05:00"
+    })
+    assert response.status_code == 200
+    journey = response.json()
+    assert journey["route_decision"]["decision"] == "needs_registry_review"
+    assert journey["status"] == "needs_registry_review"
+    assert journey["next_action"] == "operator_verify_resort_registry"
+
+
+def test_journey_route_resolution_sets_ready_for_human_review_when_complete():
+    journey_id = create_journey()
+    assert client.post("/api/v1/resort-registry", json=registry_payload(required_fields=[])).status_code == 201
+    client.patch(f"/api/v1/journeys/{journey_id}", json={
+        "guest_details": {"guest_name": "Olivia Bennett", "player_count": 2}
+    })
+    response = client.post(f"/api/v1/journeys/{journey_id}/resolve-route", json={
+        "requested_at": "2026-12-21T10:00:00-05:00"
+    })
+    assert response.status_code == 200
+    journey = response.json()
+    assert journey["route_decision"]["decision"] == "route_selected"
+    assert journey["missing_fields"] == []
+    assert journey["status"] == "ready_for_routing"
+    assert journey["next_action"] == "prepare_partner_request_for_human_review"
+
+
+def test_journey_route_resolution_returns_404_for_unknown_journey():
+    response = client.post("/api/v1/journeys/999/resolve-route", json={
+        "requested_at": "2026-12-21T10:00:00-05:00"
+    })
+    assert response.status_code == 404
+
+
+def test_journey_route_resolution_rejects_naive_requested_at():
+    journey_id = create_journey()
+    response = client.post(f"/api/v1/journeys/{journey_id}/resolve-route", json={
+        "requested_at": "2026-12-21T10:00:00"
+    })
+    assert response.status_code == 422
