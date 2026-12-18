@@ -10,10 +10,15 @@ from .routing_service import resolve_route, serialize_registry_entry, upsert_reg
 from .journey_models import JourneyStatusEvent
 from .journey_schemas import JourneyOut, JourneyUpdateIn, JourneyRouteResolveIn
 from .journey_service import get_journey, list_journeys, update_journey, resolve_journey_route
+from .outreach_models import CommunicationPreference, OutreachMessage, CommunicationAudit
+from .outreach_schemas import (CommunicationPreferenceIn, CommunicationPreferenceOut,
+    DraftOutreachIn, OutreachEditIn, ApproveOutreachIn, OutreachMessageOut)
+from .outreach_service import (OutreachRuleError, get_preferences, update_preferences,
+    draft_outreach, edit_outreach, approve_outreach, simulate_send, stop_communications, list_outreach)
 
 Base.metadata.create_all(bind=engine)
 ensure_sqlite_schema_compatibility(engine)
-app = FastAPI(title="The Greeter API", version="0.4.0",
+app = FastAPI(title="The Greeter API", version="0.5.0",
               description="Simulated reservation intake, deterministic routing and guest journey management for The Greeter POC.")
 
 @app.get("/api/health")
@@ -76,6 +81,78 @@ def resolve_guest_journey_route(
     journey_id: int, payload: JourneyRouteResolveIn, db: Session = Depends(get_db)
 ):
     result = resolve_journey_route(db, journey_id, payload)
+    if result is None:
+        raise HTTPException(status_code=404, detail="Guest journey not found.")
+    return result
+
+
+@app.get("/api/v1/journeys/{journey_id}/communication-preferences", response_model=CommunicationPreferenceOut)
+def get_journey_communication_preferences(journey_id: int, db: Session = Depends(get_db)):
+    result = get_preferences(db, journey_id)
+    if result is None:
+        raise HTTPException(status_code=404, detail="Guest journey not found.")
+    return result
+
+@app.put("/api/v1/journeys/{journey_id}/communication-preferences", response_model=CommunicationPreferenceOut)
+def put_journey_communication_preferences(journey_id: int, payload: CommunicationPreferenceIn, db: Session = Depends(get_db)):
+    try:
+        result = update_preferences(db, journey_id, payload)
+    except OutreachRuleError as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
+    if result is None:
+        raise HTTPException(status_code=404, detail="Guest journey not found.")
+    return result
+
+@app.post("/api/v1/journeys/{journey_id}/outreach/drafts", response_model=OutreachMessageOut, status_code=status.HTTP_201_CREATED)
+def create_journey_outreach_draft(journey_id: int, payload: DraftOutreachIn, db: Session = Depends(get_db)):
+    try:
+        result = draft_outreach(db, journey_id, payload)
+    except OutreachRuleError as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
+    if result is None:
+        raise HTTPException(status_code=404, detail="Guest journey not found.")
+    return result
+
+@app.get("/api/v1/journeys/{journey_id}/outreach", response_model=list[OutreachMessageOut])
+def get_journey_outreach(journey_id: int, db: Session = Depends(get_db)):
+    result = list_outreach(db, journey_id)
+    if result is None:
+        raise HTTPException(status_code=404, detail="Guest journey not found.")
+    return result
+
+@app.patch("/api/v1/outreach/{message_id}", response_model=OutreachMessageOut)
+def patch_outreach_message(message_id: int, payload: OutreachEditIn, db: Session = Depends(get_db)):
+    try:
+        result = edit_outreach(db, message_id, payload)
+    except OutreachRuleError as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
+    if result is None:
+        raise HTTPException(status_code=404, detail="Outreach message not found.")
+    return result
+
+@app.post("/api/v1/outreach/{message_id}/approve", response_model=OutreachMessageOut)
+def approve_outreach_message(message_id: int, payload: ApproveOutreachIn, db: Session = Depends(get_db)):
+    try:
+        result = approve_outreach(db, message_id, payload)
+    except OutreachRuleError as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
+    if result is None:
+        raise HTTPException(status_code=404, detail="Outreach message not found.")
+    return result
+
+@app.post("/api/v1/outreach/{message_id}/simulate-send", response_model=OutreachMessageOut)
+def simulate_outreach_send(message_id: int, db: Session = Depends(get_db)):
+    try:
+        result = simulate_send(db, message_id)
+    except OutreachRuleError as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
+    if result is None:
+        raise HTTPException(status_code=404, detail="Outreach message not found.")
+    return result
+
+@app.post("/api/v1/journeys/{journey_id}/stop", response_model=CommunicationPreferenceOut)
+def stop_journey_communications(journey_id: int, db: Session = Depends(get_db)):
+    result = stop_communications(db, journey_id)
     if result is None:
         raise HTTPException(status_code=404, detail="Guest journey not found.")
     return result
