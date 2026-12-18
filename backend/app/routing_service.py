@@ -121,6 +121,16 @@ def resolve_route(db: Session, request: RouteResolveIn) -> dict:
             return finish("outside_operating_hours", "The requested time is outside the partner's configured operating hours.", entry.route_type, entry.partner_name, name=entry.resort_name, verified=True)
 
     rules = json.loads(entry.eligibility_rules)
+    if request.player_count is None:
+        required = json.loads(entry.required_fields)
+        missing = list(dict.fromkeys(["player_count", *[
+            field for field in required
+            if request.guest_details.get(field) in (None, "", [])
+        ]]))
+        return finish(
+            "needs_guest_details", "Player count is required before partner eligibility can be evaluated.",
+            entry.route_type, entry.partner_name, required, missing, entry.resort_name, True
+        )
     if rules.get("member_only") and not request.guest_is_member:
         return finish("ineligible", "This partner route is restricted to members.", entry.route_type, entry.partner_name, name=entry.resort_name, verified=True)
     if request.player_count < int(rules.get("min_players", 1)) or request.player_count > int(rules.get("max_players", 8)):
