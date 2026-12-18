@@ -251,3 +251,67 @@ input::placeholder,textarea::placeholder{font-size:12px;color:#4b5c50!important;
 .soft-tag,.date,.pill{font-size:11px;color:#344a39!important}
 .report-empty,.report-footnote,.report-line,.report-table-head,.report-table-row{font-size:12px;color:#344a39!important}
 @media(max-width:760px){.workflow-section h3{font-size:14px}.workflow-muted{font-size:12px}.workflow-layout button{font-size:12px!important}}
+
+
+/* Site-wide readability standard: increase text size/contrast everywhere.
+   Backgrounds, cards, badges and the sage/cream palette remain unchanged. */
+:root{font-size:16px;color:#17291d;--ink:#17291d;--muted:#3d5042}
+body,.main,.content{color:#1d3023;font-size:15px}
+p,li,td,th,dd,dt{color:#293d30}
+small,figcaption,.caption,.helper,.hint,.muted,.subtle{color:#405346}
+h1,h2,h3,h4,h5,h6{color:#1d3325}
+label,legend{color:#293e30}
+.sidebar .brand b{color:#1f3527}
+.sidebar .brand small,.workspace b,.workspace small,.profile b,.profile small,.help b,.help small{color:#293e30}
+.sidebar nav button{font-size:14px;color:#293e30}
+.sidebar nav button.active{color:#183d27}
+.nav-group{font-size:11px;color:#405346!important}
+.topbar,.crumb,.crumb b,.top-actions button{color:#293e30}
+.heading>div>small,.eyebrow{font-size:12px;color:#354b3a!important}
+.heading h1{font-size:36px;color:#1b3022}
+.heading p,.section-title p,.panel-head p,.welcome p{font-size:14px;color:#344a39!important}
+.section-title h2,.panel h2{font-size:21px;color:#1e3426}
+.welcome small,.welcome h2,.welcome p{color:#263d2d}
+.metric-label{font-size:13px;color:#293f30!important}
+.metric strong{font-size:31px;color:#1d3325}
+.metric small{font-size:12px;color:#405346!important}
+.panel,.card,.section-title{color:#24392b}
+.panel p,.panel label,.panel small,.card p,.card label,.card small{color:#354a3a}
+.panel h2,.panel h3,.card h2,.card h3{color:#1d3325}
+.workflow-guide h2{font-size:23px;color:#1b3022}
+.workflow-guide p{font-size:14px;color:#2f4636!important}
+.workflow-step small{font-size:12px;color:#293f30!important}
+.workflow-section h3{font-size:16px;color:#1d3325!important}
+.workflow-muted,.workflow-section p{font-size:13px;color:#304737!important;line-height:1.65}
+.workflow-field,.workflow-inline label,.route-request-time label{font-size:13px;color:#263d2d!important}
+.permission-grid label{font-size:13px;color:#263d2d!important}
+.message-meta{font-size:13px;color:#203628!important}
+.message-subject,.message-body{font-size:14px!important;color:#1b2e21!important}
+.response-card b,.request-card b{font-size:14px;color:#1d3325}
+.response-card p{font-size:13px;color:#2b4132!important}
+.response-card small,.request-card small{font-size:12px;line-height:1.6;color:#344a39!important}
+.route-result-head{font-size:15px;color:#1d3325}
+.route-result-grid small,.route-fields small{font-size:12px;color:#304737!important}
+.route-result-grid b{font-size:14px;color:#1b3022!important}
+.route-reason,.route-fields p,.route-missing p,.route-next{font-size:13px;color:#263d2e!important}
+.route-status{font-size:12px}
+.history-details>summary b,.history-item b{font-size:14px;color:#1b3022!important}
+.history-details>summary small,.history-item small{font-size:12px;line-height:1.65;color:#304737!important}
+.history-count,.soft-tag,.date,.pill{font-size:12px;color:#293f30!important}
+button,.primary,.quiet,.danger{font-size:13px;font-weight:700}
+.workflow-layout button,.workflow-side .decision button{font-size:13px!important}
+button.primary{color:#fff!important}
+button.quiet{color:#203729!important}
+button.danger{color:#713627!important}
+button:disabled{opacity:.85}
+input,select,textarea{font-size:14px;color:#1c3023}
+input::placeholder,textarea::placeholder{font-size:13px;color:#405346!important;opacity:1}
+table th,table td{font-size:13px;color:#293e30}
+.report-empty,.report-footnote,.report-line,.report-table-head,.report-table-row{font-size:13px;color:#304737!important}
+.badge,.status,.tag{color:#263d2e}
+@media(max-width:760px){
+ .heading h1{font-size:30px}
+ .heading p,.section-title p,.panel-head p,.welcome p{font-size:13px}
+ .workflow-section h3{font-size:15px}
+ .workflow-muted,.workflow-section p{font-size:12px}
+}
