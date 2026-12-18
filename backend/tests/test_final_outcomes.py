@@ -136,6 +136,19 @@ def test_final_outcome_requires_partner_decision_and_is_created_only_once():
         json={"channel": "email"})
     assert missing.status_code == 409
 
+
+def test_rejected_alternate_can_be_communicated_as_no_booking():
+    journey_id = confirmed_journey("alternate")
+    request_id = client.get(f"/api/v1/journeys/{journey_id}/partner-requests").json()[0]["id"]
+    rejected = client.post(f"/api/v1/partner-requests/{request_id}/alternate-response",
+        json={"accepted": False, "responded_by": "demo.guest"})
+    assert rejected.status_code == 200
+    grant_email(journey_id)
+    draft = client.post(f"/api/v1/journeys/{journey_id}/outcome/draft",
+        json={"channel": "email"})
+    assert draft.status_code == 201
+    assert "no booking has been made" in draft.json()["body"].lower()
+
 def test_unknown_journey_returns_404():
     assert client.post("/api/v1/journeys/999/outcome/draft",
         json={"channel": "email"}).status_code == 404
