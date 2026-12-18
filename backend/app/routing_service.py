@@ -78,7 +78,7 @@ def resolve_route(db: Session, request: RouteResolveIn) -> dict:
         ResortRegistryEntry.resort_external_id == request.resort_external_id
     ))
 
-    def finish(decision, reason, route_type=None, partner=None, required=None, missing=None, name=None, verified=False):
+    def finish(decision, reason, route_type=None, partner=None, required=None, missing=None, name=None, verified=False, operating_hours="not_evaluated", eligibility="not_evaluated"):
         db.add(RouteDecisionLog(
             resort_external_id=request.resort_external_id,
             decision=decision,
@@ -96,6 +96,7 @@ def resolve_route(db: Session, request: RouteResolveIn) -> dict:
             "missing_fields": missing or [],
             "reason": reason,
             "verified": verified,
+            "checks": {"operating_hours": operating_hours, "eligibility": eligibility},
         }
 
     if entry is None:
@@ -114,11 +115,11 @@ def resolve_route(db: Session, request: RouteResolveIn) -> dict:
 
     days = json.loads(entry.operating_days)
     if local_time.strftime("%A") not in days:
-        return finish("outside_operating_hours", "The requested time falls on a day when the partner desk is closed.", entry.route_type, entry.partner_name, name=entry.resort_name, verified=True)
+        return finish("outside_operating_hours", "The requested time falls on a day when the partner desk is closed.", entry.route_type, entry.partner_name, name=entry.resort_name, verified=True, operating_hours="failed", eligibility="not_evaluated")
     if entry.opening_time and entry.closing_time:
         local_clock = local_time.strftime("%H:%M")
         if not entry.opening_time <= local_clock <= entry.closing_time:
-            return finish("outside_operating_hours", "The requested time is outside the partner's configured operating hours.", entry.route_type, entry.partner_name, name=entry.resort_name, verified=True)
+            return finish("outside_operating_hours", "The requested time is outside the partner's configured operating hours.", entry.route_type, entry.partner_name, name=entry.resort_name, verified=True, operating_hours="failed", eligibility="not_evaluated")
 
     rules = json.loads(entry.eligibility_rules)
     if request.player_count is None:
@@ -129,18 +130,18 @@ def resolve_route(db: Session, request: RouteResolveIn) -> dict:
         ]]))
         return finish(
             "needs_guest_details", "Player count is required before partner eligibility can be evaluated.",
-            entry.route_type, entry.partner_name, required, missing, entry.resort_name, True
+            entry.route_type, entry.partner_name, required, missing, entry.resort_name, True, operating_hours="passed", eligibility="pending"
         )
     if rules.get("member_only") and not request.guest_is_member:
-        return finish("ineligible", "This partner route is restricted to members.", entry.route_type, entry.partner_name, name=entry.resort_name, verified=True)
+        return finish("ineligible", "This partner route is restricted to members.", entry.route_type, entry.partner_name, name=entry.resort_name, verified=True, operating_hours="passed", eligibility="failed")
     if request.player_count < int(rules.get("min_players", 1)) or request.player_count > int(rules.get("max_players", 8)):
-        return finish("ineligible", "The requested player count is outside the partner's configured limits.", entry.route_type, entry.partner_name, name=entry.resort_name, verified=True)
+        return finish("ineligible", "The requested player count is outside the partner's configured limits.", entry.route_type, entry.partner_name, name=entry.resort_name, verified=True, operating_hours="passed", eligibility="failed")
     if rules.get("handicap_required") and not request.handicap:
-        return finish("ineligible", "A handicap is required before this route can proceed.", entry.route_type, entry.partner_name, name=entry.resort_name, verified=True)
+        return finish("ineligible", "A handicap is required before this route can proceed.", entry.route_type, entry.partner_name, name=entry.resort_name, verified=True, operating_hours="passed", eligibility="failed")
 
     required = json.loads(entry.required_fields)
     missing = [field for field in required if request.guest_details.get(field) in (None, "", [])]
     return finish(
         "route_selected", "Verified route and eligibility checks passed.",
-        entry.route_type, entry.partner_name, required, missing, entry.resort_name, True
+        entry.route_type, entry.partner_name, required, missing, entry.resort_name, True, operating_hours="passed", eligibility="passed"
     )
