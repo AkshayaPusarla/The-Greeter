@@ -67,6 +67,8 @@ def draft_outreach(db: Session, journey_id: int, payload):
         raise OutreachRuleError("Global STOP is active; no outreach can be drafted.")
     if not getattr(pref, f"{channel}_allowed"):
         raise OutreachRuleError(f"{channel.upper()} permission has not been granted.")
+    if pref.preferred_channel and pref.preferred_channel != channel:
+        raise OutreachRuleError(f"The guest's preferred channel is {pref.preferred_channel.upper()}.")
     if journey.status in ("reservation_cancelled", "closed", "experience_confirmed", "experience_declined"):
         raise OutreachRuleError("This journey is not eligible for guest outreach.")
     messages = db.scalars(select(OutreachMessage).where(OutreachMessage.journey_id == journey_id)
@@ -80,8 +82,8 @@ def draft_outreach(db: Session, journey_id: int, payload):
             raise OutreachRuleError("Only one follow-up is allowed, and only after an earlier touch.")
     elif len(messages) > 0:
         raise OutreachRuleError("An initial message has already been created.")
-    if any(m.status == "simulated_sent" and m.channel != channel for m in messages):
-        raise OutreachRuleError("Do not use simultaneous or mixed channels within this journey.")
+    if any(m.channel != channel for m in messages):
+        raise OutreachRuleError("A journey must use one communication channel; mixed-channel outreach is blocked.")
     details = json.loads(journey.guest_details or "{}")
     guest = journey.reservation.guest
     resort = journey.reservation.resort
