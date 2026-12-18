@@ -96,3 +96,14 @@ Resolve each journey against its resort's verified partner registry. Route outco
 - POST /api/v1/partner-requests/{request_id}/desk-decision
 - POST /api/v1/partner-requests/{request_id}/alternate-response
 - GET /api/v1/partner-requests/{request_id}/decisions
+
+## Phase 8 — Final guest outcome communication
+- After a recorded partner confirmation or decline, an operator can prepare a final guest outcome message using the partner decision and reference. Confirmations include available date/time details; declines explicitly state that no booking was made.
+- Final outcome drafts require the same explicit channel permission and preferred-channel checks as other outreach. Global STOP, the one-channel rule, unresolved-draft rule and three-touch maximum remain enforced.
+- Operators can edit and must approve the message before simulated sending. A simulated final send updates the journey next action to `outcome_communicated` and is audit logged.
+- Only a recorded partner confirmation can produce confirmed-booking wording. A declined or rejected alternate outcome cannot be presented as a booking. No real guest communication is sent.
+
+### Phase 8 API
+- POST /api/v1/journeys/{journey_id}/outcome/draft
+- Reuses PATCH /api/v1/outreach/{message_id}, POST /api/v1/outreach/{message_id}/approve, POST /api/v1/outreach/{message_id}/simulate-send and GET /api/v1/journeys/{journey_id}/communication-audit
+
