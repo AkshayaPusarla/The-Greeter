@@ -1,7 +1,7 @@
 from fastapi import Depends, FastAPI, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-from .database import Base, engine, get_db
+from .database import Base, engine, get_db, ensure_sqlite_schema_compatibility
 from .schemas import EventResult, ReservationEventIn
 from .services import DuplicateEvent, ReservationNotFound, list_reservations, process_reservation_event
 from .routing_models import ResortRegistryEntry, RouteDecisionLog
@@ -12,6 +12,7 @@ from .journey_schemas import JourneyOut, JourneyUpdateIn
 from .journey_service import get_journey, list_journeys, update_journey
 
 Base.metadata.create_all(bind=engine)
+ensure_sqlite_schema_compatibility(engine)
 app = FastAPI(title="The Greeter API", version="0.3.0",
               description="Simulated reservation intake, deterministic routing and guest journey management for The Greeter POC.")
 
