@@ -35,7 +35,7 @@ python -m pytest -v
 Accept simulated reservation events, validate event types and stay dates, prevent duplicate processing, and handle reservation creation, modification and cancellation.
 
 ## Phase 2 — Resort registry and deterministic routing
-Maintain the resort/partner registry and nine route types. Routes require active, verified registry entries. The service checks timezone, operating days/hours, player limits, member-only rules and handicap requirements, returns missing required guest details, and audits every route decision.
+Maintain resort and golf-partner registry records with separate commercial relationship status and route-configuration verification. The nine handbook route types are retained exactly. Routes require active, verified route details; a listed resort/partner pair is not proof of a commercial agreement. The service checks timezone, operating days/hours, player limits, member-only rules and handicap requirements, returns missing required guest details, and audits every route decision.
 
 ## Phase 3 — Guest journey / lead management
 Each new reservation creates one golf journey, prefilled with guest contact details and the full simulated reservation event as evidence. Journeys track status, experience type, missing fields, next action and latest source event. Reservation updates refresh the evidence; cancellation marks the journey for closure. Journey list, detail and update APIs are available.
@@ -127,7 +127,7 @@ From the repository root, activate the virtual environment and run the backend s
 cd backend
 python -m scripts.seed_demo_data
 ```
-This creates 9 fictional resorts and registry entries, 20 guests/reservations/journeys, and linked demo communication preferences, outreach, guest responses, partner requests, desk decisions and audit history. Eight registry entries are verified; one is intentionally left for review. Demo contacts use `.example.test` and reserved fictional phone numbers. No real guest or partner is contacted and no real booking or payment is made.
+This creates 9 fictional resorts and registry entries, all with unconfirmed commercial relationships and unverified route details pending evidence, plus 20 guests/reservations/journeys, and linked demo communication preferences, outreach, guest responses, partner requests, desk decisions and audit history. Eight registry entries are verified; one is intentionally left for review. Demo contacts use `.example.test` and reserved fictional phone numbers. No real guest or partner is contacted and no real booking or payment is made.
 
 The seed script is idempotent: it skips if `DEMO-GTR-` reservations already exist and does not overwrite existing data. To reseed from scratch, back up anything needed and manually remove `database/the_greeter.db` before running it again.
 
@@ -135,7 +135,7 @@ The seed script is idempotent: it skips if `DEMO-GTR-` reservations already exis
 ## Phase 10.1 — Frontend integration: Guest Journeys and Resort Registry
 - Guest Journeys and the fulfilment queue now fetch their journey list from `GET /api/v1/journeys`; the journey list and summary counts are derived from the local database records.
 - The selected journey panel displays persisted guest preferences, player count, route and next action.
-- Resort Registry fetches `GET /api/v1/resort-registry` and displays actual partner, route, timezone and verification state.
+- Resort Registry fetches `GET /api/v1/resort-registry` and displays configured resort/partner names, handbook route behaviour, commercial relationship status, route verification, timezone and evidence. Demo pairings are explicitly marked unconfirmed.
 - Both modules show backend loading and connection-error states. No real guest or partner actions are performed by this integration step.
 - The Overview, Guest Journeys, Fulfilment Queue, Communication Hub, Resort Registry and Insights & Reports are integrated with the local backend. All guest/partner communications and booking outcomes remain simulated.
 
