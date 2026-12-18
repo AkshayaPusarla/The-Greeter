@@ -197,3 +197,57 @@ button:disabled{opacity:.72;color:#3f5145}
 .pill.awaiting-guest{color:#31536e!important}
 .report-error,.workflow-error{color:#7b3022!important}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #315c43!important;outline-offset:2px}
+
+
+/* Typography-only readability pass: darker text and larger type; preserve existing surfaces */
+:root{--ink:#1b2b20;--muted:#405346}
+body{font-size:14px;color:#1f3025}
+.sidebar nav button{font-size:13px;color:#293d30}
+.nav-group{font-size:10px;color:#405346!important}
+.brand small,.workspace small,.profile small,.help small{font-size:10px;color:#405346!important}
+.crumb,.crumb b{font-size:12px;color:#34483a!important}
+.demo{font-size:10px;color:#294b35}
+.heading>div>small,.eyebrow{font-size:11px;color:#344d3a!important}
+.heading h1{font-size:34px;color:#203629}
+.heading p,.section-title p,.panel-head p{font-size:13px;color:#354a3a!important;line-height:1.55}
+.section-title h2,.panel h2{font-size:19px;color:#263b2e}
+.metric-label{font-size:12px;color:#304536!important}
+.metric strong{font-size:29px}
+.metric small{font-size:11px;color:#405346!important}
+.workflow-guide h2{font-size:22px;color:#203629}
+.workflow-guide p{font-size:13px;color:#354a3a!important}
+.workflow-eyebrow{font-size:11px;color:#294b35!important}
+.workflow-step small{font-size:11px;color:#344a39!important}
+.workflow-step-count{font-size:11px;color:#294b35!important}
+.workflow-section h3{font-size:15px;color:#203629!important;margin-bottom:10px}
+.workflow-muted{font-size:12px;line-height:1.65;color:#354a3a!important}
+.workflow-field,.workflow-inline label,.route-request-time label{font-size:12px;color:#293f31!important;font-weight:600}
+.workflow-field select,.workflow-inline select,.route-request-time input{font-size:13px;color:#1f3025!important}
+.permission-grid label{font-size:12px;color:#293f31!important}
+.message-meta{font-size:12px;color:#263b2d!important}
+.message-subject,.message-body{font-size:13px!important;line-height:1.65;color:#1e2f23!important}
+.message-body{min-height:118px}
+.compact-textarea{min-height:78px}
+.response-card b,.request-card b{font-size:13px;color:#203629}
+.response-card p{font-size:12px;color:#344a39!important;line-height:1.6}
+.response-card small,.request-card small{font-size:11px;line-height:1.6;color:#344a39!important}
+.route-result-head{font-size:14px}
+.route-result-grid small,.route-fields small{font-size:11px;color:#344a39!important}
+.route-result-grid b{font-size:13px;color:#1f3025!important}
+.route-reason,.route-fields p,.route-missing p,.route-next{font-size:12px;color:#263b2e!important;line-height:1.6}
+.route-status{font-size:11px}
+.history-details>summary b,.history-item b{font-size:13px;color:#203629!important}
+.history-details>summary small,.history-item small{font-size:11px;line-height:1.6;color:#344a39!important}
+.history-count{font-size:11px;color:#294b35!important}
+.primary,.quiet,.danger{font-size:12px!important;font-weight:700;padding:11px 15px}
+.workflow-layout button{font-size:12px!important;padding:10px 13px}
+.workflow-side .decision button{font-size:12px!important;padding:10px 13px}
+button.primary{background:#365b49;color:#fff!important}
+button.quiet{background:#e9eee6;color:#243b2c!important;border-color:#c5d2c3}
+button.danger{background:#f4e4dd;color:#743b2b!important}
+button:disabled{opacity:.82;color:inherit}
+input,select,textarea{font-size:13px;color:#1f3025}
+input::placeholder,textarea::placeholder{font-size:12px;color:#4b5c50!important;opacity:1}
+.soft-tag,.date,.pill{font-size:11px;color:#344a39!important}
+.report-empty,.report-footnote,.report-line,.report-table-head,.report-table-row{font-size:12px;color:#344a39!important}
+@media(max-width:760px){.workflow-section h3{font-size:14px}.workflow-muted{font-size:12px}.workflow-layout button{font-size:12px!important}}
