@@ -26,6 +26,13 @@ class ResortRegistryIn(BaseModel):
     verified: bool = False
     verification_notes: str | None = None
 
+    @field_validator("requested_at")
+    @classmethod
+    def require_timezone(cls, value):
+        if value.tzinfo is None or value.utcoffset() is None:
+            raise ValueError("requested_at must include a timezone offset.")
+        return value
+
     @field_validator("operating_days")
     @classmethod
     def validate_days(cls, value):
