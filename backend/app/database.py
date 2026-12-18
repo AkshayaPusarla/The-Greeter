@@ -1,7 +1,12 @@
+from pathlib import Path
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
-DATABASE_URL = "sqlite:///./the_greeter.db"
+# Store the SQLite database in the repository's top-level database/ folder.
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+DATABASE_DIR = PROJECT_ROOT / "database"
+DATABASE_DIR.mkdir(parents=True, exist_ok=True)
+DATABASE_URL = f"sqlite:///{(DATABASE_DIR / 'the_greeter.db').as_posix()}"
 
 engine = create_engine(
     DATABASE_URL,
