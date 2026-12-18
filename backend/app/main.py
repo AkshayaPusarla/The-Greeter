@@ -13,7 +13,7 @@ from .journey_service import get_journey, list_journeys, update_journey, resolve
 
 Base.metadata.create_all(bind=engine)
 ensure_sqlite_schema_compatibility(engine)
-app = FastAPI(title="The Greeter API", version="0.3.0",
+app = FastAPI(title="The Greeter API", version="0.4.0",
               description="Simulated reservation intake, deterministic routing and guest journey management for The Greeter POC.")
 
 @app.get("/api/health")
