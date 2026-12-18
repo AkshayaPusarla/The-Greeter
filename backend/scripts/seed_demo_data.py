@@ -157,7 +157,7 @@ def seed():
             }
             route_data = {
                 "resort_external_id": resort.external_id, "resort_name": resort.name,
-                "decision": "needs_registry_review" if route_type == "no_route" else "route_selected",
+                "decision": ("needs_registry_review" if journey_status == "needs_registry_review" else "no_route") if route_type == "no_route" else "route_selected",
                 "route_type": None if route_type == "no_route" else route_type,
                 "partner_name": None if route_type == "no_route" else resort_data["partner"],
                 "required_fields": ["preferred_day", "preferred_time", "player_count"],
