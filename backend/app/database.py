@@ -46,6 +46,16 @@ def ensure_sqlite_schema_compatibility(target_engine=engine):
             for name, definition in additions.items():
                 if name not in existing:
                     connection.execute(text(f"ALTER TABLE resort_registry ADD COLUMN {name} {definition}"))
+            # Older local demo databases marked fictional route research as verified.
+            # Downgrade only seeded demo resort rows; never alter operator-managed rows.
+            connection.execute(text("""
+                UPDATE resort_registry
+                SET verified = 0,
+                    verified_at = NULL,
+                    relationship_status = 'unconfirmed',
+                    relationship_evidence = 'No commercial agreement evidence recorded; fictional demo pairing only.'
+                WHERE resort_external_id LIKE 'DEMO-GTR-RES-%'
+            """))
 
 
 def get_db():
