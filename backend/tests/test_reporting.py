@@ -56,7 +56,7 @@ def seed_reporting_data():
     db.add(request)
     db.flush()
     db.add(PartnerDeskDecision(partner_request_id=request.id, decision="confirm",
-        reference="DEMO-1", details='{"tee_time":"09:00"}'))
+        reference="DEMO-1", details='{"tee_time":"09:00","confirmed_amount":125.50,"currency":"USD"}'))
     db.add(GuestResponse(external_response_id="response-1", journey_id=journey.id,
         channel="email", raw_text="Saturday at 9, two players", intent="providing_details",
         extracted_details="{}", missing_fields="[]", requires_operator_review=False))
@@ -82,8 +82,10 @@ def test_reporting_summary_aggregates_real_workflow_records():
     assert data["performance_by_route"][0]["route_type"] == "request_form"
     assert data["performance_by_route"][0]["confirmed"] == 1
     assert data["performance_by_channel"][0]["simulated_sent"] == 1
-    assert data["revenue"]["available"] is False
-    assert data["revenue"]["amount"] is None
+    assert data["revenue"]["available"] is True
+    assert data["revenue"]["amount"] == 125.5
+    assert data["revenue"]["currency"] == "USD"
+    assert data["revenue"]["missing_amounts"] == 0
 
 def test_reporting_summary_supports_date_filters():
     seed_reporting_data()
