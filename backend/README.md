@@ -84,3 +84,11 @@ A ready_for_routing journey is only ready for a human-reviewed next step. This e
 - POST /api/v1/partner-requests/{request_id}/desk-decision
 - POST /api/v1/partner-requests/{request_id}/alternate-response
 - GET /api/v1/partner-requests/{request_id}/decisions
+
+## Phase 8 — Final guest outcome communication
+- POST `/api/v1/journeys/{journey_id}/outcome/draft` prepares a confirmation or decline message only after a corresponding partner desk decision is recorded.
+- Confirmation messages use the partner reference and available date/time details. Decline messages explicitly state that no booking was made.
+- The same explicit permission, preferred-channel, global STOP, one-channel and three-touch rules apply. Existing drafts must be resolved first.
+- Edit with `PATCH /api/v1/outreach/{message_id}`, approve with `POST /api/v1/outreach/{message_id}/approve`, then use `POST /api/v1/outreach/{message_id}/simulate-send`.
+- Final outcome messages are audit logged. A simulated send sets the journey next action to `outcome_communicated`; it does not send a real email or SMS.
+
