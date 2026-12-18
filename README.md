@@ -64,3 +64,4 @@ Resolve each journey against its resort's verified partner registry. Route outco
 - POST /api/v1/outreach/{message_id}/approve
 - POST /api/v1/outreach/{message_id}/simulate-send
 - POST /api/v1/journeys/{journey_id}/stop
+- GET /api/v1/journeys/{journey_id}/communication-audit
