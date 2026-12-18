@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import Literal
 from pydantic import BaseModel, Field
 
@@ -37,6 +38,6 @@ class OutreachMessageOut(BaseModel):
     body: str
     status: str
     approved_by: str | None
-    approved_at: object | None
-    simulated_sent_at: object | None
-    created_at: object
+    approved_at: datetime | None
+    simulated_sent_at: datetime | None
+    created_at: datetime
