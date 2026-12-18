@@ -2,6 +2,8 @@ from datetime import datetime
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+RelationshipStatus = Literal["unconfirmed", "active", "inactive"]
+
 RouteType = Literal[
     "honors_golf", "partner_online", "request_form", "phone", "email",
     "ballot", "walk_up", "member_desk", "no_route"
@@ -14,6 +16,8 @@ class ResortRegistryIn(BaseModel):
     partner_name: str | None = Field(default=None, max_length=180)
     timezone: str = "UTC"
     route_type: RouteType = "no_route"
+    relationship_status: RelationshipStatus = "unconfirmed"
+    relationship_evidence: str | None = None
     contact_method: Literal["email", "phone", "url", "desk"] | None = None
     contact_value: str | None = Field(default=None, max_length=255)
     operating_days: list[str] = Field(default_factory=lambda: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"])
@@ -43,6 +47,8 @@ class ResortRegistryOut(BaseModel):
     partner_name: str | None
     timezone: str
     route_type: str
+    relationship_status: str
+    relationship_evidence: str | None
     contact_method: str | None
     contact_value: str | None
     operating_days: list[str]
