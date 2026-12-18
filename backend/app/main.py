@@ -15,10 +15,13 @@ from .outreach_schemas import (CommunicationPreferenceIn, CommunicationPreferenc
     DraftOutreachIn, OutreachEditIn, ApproveOutreachIn, OutreachMessageOut)
 from .outreach_service import (OutreachRuleError, get_preferences, update_preferences,
     draft_outreach, edit_outreach, approve_outreach, simulate_send, stop_communications, list_outreach, list_communication_audit)
+from .response_models import GuestResponse
+from .response_schemas import GuestResponseIn, GuestResponseOut
+from .response_service import GuestResponseRuleError, receive_guest_response, list_guest_responses
 
 Base.metadata.create_all(bind=engine)
 ensure_sqlite_schema_compatibility(engine)
-app = FastAPI(title="The Greeter API", version="0.5.0",
+app = FastAPI(title="The Greeter API", version="0.6.0",
               description="Simulated reservation intake, deterministic routing and guest journey management for The Greeter POC.")
 
 @app.get("/api/health")
@@ -161,6 +164,24 @@ def stop_journey_communications(journey_id: int, db: Session = Depends(get_db)):
 @app.get("/api/v1/journeys/{journey_id}/communication-audit")
 def get_journey_communication_audit(journey_id: int, db: Session = Depends(get_db)):
     result = list_communication_audit(db, journey_id)
+    if result is None:
+        raise HTTPException(status_code=404, detail="Guest journey not found.")
+    return result
+
+ 
+@app.post("/api/v1/journeys/{journey_id}/responses", response_model=GuestResponseOut, status_code=status.HTTP_201_CREATED)
+def post_guest_response(journey_id: int, payload: GuestResponseIn, db: Session = Depends(get_db)):
+    try:
+        result = receive_guest_response(db, journey_id, payload)
+    except GuestResponseRuleError as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
+    if result is None:
+        raise HTTPException(status_code=404, detail="Guest journey not found.")
+    return result
+
+@app.get("/api/v1/journeys/{journey_id}/responses", response_model=list[GuestResponseOut])
+def get_guest_responses(journey_id: int, db: Session = Depends(get_db)):
+    result = list_guest_responses(db, journey_id)
     if result is None:
         raise HTTPException(status_code=404, detail="Guest journey not found.")
     return result
