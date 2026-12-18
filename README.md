@@ -137,7 +137,7 @@ The seed script is idempotent: it skips if `DEMO-GTR-` reservations already exis
 - The selected journey panel displays persisted guest preferences, player count, route and next action.
 - Resort Registry fetches `GET /api/v1/resort-registry` and displays actual partner, route, timezone and verification state.
 - Both modules show backend loading and connection-error states. No real guest or partner actions are performed by this integration step.
-- The remaining frontend modules are still awaiting API integration; Overview, Communication Hub and Fulfilment Queue actions should not yet be treated as fully live workflows.
+- The Overview, Guest Journeys, Fulfilment Queue, Communication Hub, Resort Registry and Insights & Reports are integrated with the local backend. All guest/partner communications and booking outcomes remain simulated.
 
 
 ## Frontend workflow integration
@@ -153,3 +153,15 @@ The Communication Hub now uses the existing backend APIs to manage the simulated
 - Overview KPIs and guest journey lists load from the local backend; Insights & Reports remains connected to the reporting endpoint.
 
 All communication and partner actions are simulated. No real email/SMS is sent and no live golf reservation is created. Start the backend and frontend as described above, then use the Communication Hub to operate a journey end to end. The partner request requires a matching active, verified resort registry entry and complete required guest details.
+
+
+## Quality checks and test plans
+
+- GitHub Actions runs the backend pytest suite and frontend production build for pushes and pull requests to main.
+- A full backend happy-path integration test covers reservation intake through partner confirmation and final guest outcome.
+- Manual scenario checklist: [docs/END_TO_END_TEST_PLAN.md](docs/END_TO_END_TEST_PLAN.md).
+- Future AI architecture and safety plan: [docs/AI_INTEGRATION_PLAN.md](docs/AI_INTEGRATION_PLAN.md).
+
+## Current scope and AI roadmap
+
+The current release is deterministic and human-controlled. It does not call an LLM. Future AI work is planned as optional assistance for guest message drafts, guest reply extraction, operator explanations and proposed partner reply parsing. Consent, STOP, route eligibility, operator approvals and partner confirmation remain deterministic backend controls. See the AI integration plan before adding a provider or API key.
