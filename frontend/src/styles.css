@@ -381,3 +381,91 @@ table th,table td{font-size:13px;color:#293e30}
  .workflow-layout .workflow-inline label,
  .workflow-layout .workflow-inline button{width:100%}
 }
+
+
+/* FINAL GLOBAL TYPOGRAPHY PASS — applies consistently to every workspace page.
+   Keep the existing visual palette; do not leave dense data rows at the old 8–10px scale. */
+:root{
+  font-size:16px;
+  --ink:#17291d;
+  --muted:#344a39;
+}
+body{font-size:15px;color:#1b2e21}
+.content{font-size:15px}
+.heading>div>small,.eyebrow{font-size:12px!important;color:#344b39!important}
+.heading h1{font-size:36px!important;color:#172d20!important}
+.heading p,.section-title p,.panel-head p{font-size:14px!important;color:#2e4434!important;line-height:1.55}
+.section-title h2,.panel h2{font-size:21px!important;color:#1b3022!important}
+.panel h3,.detail h3,.workflow-section h3{font-size:16px!important;color:#1b3022!important}
+.sidebar .brand b{font-size:23px;color:#1b3022}
+.sidebar .brand small{font-size:10px!important;color:#344a39!important}
+.workspace b,.profile b,.help b{font-size:12px!important;color:#263b2d!important}
+.workspace small,.profile small,.help small{font-size:11px!important;color:#405346!important}
+.nav-group{font-size:11px!important;color:#344a39!important}
+.sidebar nav button{font-size:14px!important;color:#263b2d!important}
+.crumb,.crumb b{font-size:13px!important;color:#293e30!important}
+.demo{font-size:11px!important}
+.primary,.quiet,.danger,.link{font-size:13px!important}
+.metric-label{font-size:13px!important;color:#293e30!important}
+.metric strong{font-size:31px!important}
+.metric small{font-size:12px!important;color:#405346!important}
+.attention{font-size:13px!important;color:#344a39!important}
+.attention b{font-size:13px!important;color:#1f3427!important}
+.attention small{font-size:12px!important;color:#405346!important}
+.chart-y,.bars small,.legend{font-size:11px!important;color:#405346!important}
+.search input{font-size:14px!important;color:#1b3022!important}
+.journey-row b{font-size:14px!important;color:#1b3022!important}
+.journey-row small{font-size:12px!important;color:#344a39!important}
+.journey-row .pill,.pill,.soft-tag,.date{font-size:12px!important;font-weight:600}
+.facts small,.registry-row small{font-size:12px!important;color:#344a39!important;letter-spacing:0}
+.facts b,.answer,.answer b{font-size:13px!important;color:#263b2d!important}
+.registry-note{color:#344a39}
+.registry-note b{font-size:14px!important;color:#203729!important}
+.registry-note small{font-size:12px!important;color:#405346!important}
+.registry-row{
+  grid-template-columns:38px minmax(0,1fr) 150px auto;
+  gap:14px;
+  min-height:62px;
+  padding:15px 0;
+  font-size:13px!important;
+  line-height:1.45;
+  color:#293e30!important;
+}
+.registry-row b{font-size:14px!important;font-weight:700;color:#1b3022!important}
+.registry-row .registry-name small,.registry-row>span:nth-child(2) small{
+  display:block;font-size:12px!important;line-height:1.45;color:#405346!important
+}
+.resort-mark{width:34px;height:34px;font-size:17px}
+.registry-verified,.registry-unverified{font-size:11px!important;padding:7px 10px}
+.report-filters label{font-size:12px!important;color:#344a39!important}
+.report-filters input{font-size:13px!important}
+.report-line{font-size:13px!important;color:#293e30!important}
+.report-line b{font-size:14px!important;color:#1b3022!important}
+.report-line small{font-size:12px!important;color:#405346!important}
+.report-table-head{font-size:11px!important;color:#344a39!important}
+.report-table-row{font-size:13px!important;color:#293e30!important}
+.report-table-row b{font-size:13px!important;color:#1b3022!important}
+.priority-row{font-size:12px!important;color:#344a39!important}
+.priority-row b{font-size:13px!important;color:#1b3022!important}
+.priority-row small{font-size:12px!important;color:#405346!important}
+.report-empty,.report-footnote{font-size:12px!important;color:#405346!important}
+.settings label b{font-size:13px!important;color:#1b3022!important}
+.settings label small{font-size:12px!important;color:#405346!important}
+.comms>p{font-size:14px!important;color:#2e4434!important}
+.workflow-muted,.workflow-section p{font-size:13px!important;color:#304737!important}
+.workflow-field,.workflow-inline label,.route-request-time label{font-size:13px!important;color:#263d2d!important}
+.workflow-step small{font-size:12px!important;color:#293f30!important}
+.message-meta{font-size:13px!important}
+.response-card p,.request-card small,.response-card small{font-size:12px!important;color:#344a39!important}
+footer{font-size:11px!important;color:#405346!important}
+input,select,textarea{font-size:14px!important;color:#1b2e21!important}
+input::placeholder,textarea::placeholder{font-size:13px!important;color:#526456!important;opacity:1}
+button:disabled{color:#405346!important;opacity:.8}
+@media(max-width:700px){
+  .heading h1{font-size:30px!important}
+  .heading p,.section-title p,.panel-head p{font-size:13px!important}
+  .registry-row{grid-template-columns:34px minmax(0,1fr) auto;gap:9px}
+  .registry-row>span:nth-child(3){display:none}
+  .registry-row b{font-size:13px!important}
+  .registry-row .registry-name small,.registry-row>span:nth-child(2) small{font-size:11px!important}
+}
