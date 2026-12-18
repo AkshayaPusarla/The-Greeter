@@ -192,6 +192,6 @@ def test_journey_route_resolution_requests_player_count_when_missing():
     assert response.status_code == 200
     journey = response.json()
     assert journey["route_decision"]["decision"] == "needs_guest_details"
-    assert journey["missing_fields"] == ["player_count", "preferred_day"]
+    assert journey["missing_fields"] == ["player_count", "preferred_day", "preferred_time"]
     assert journey["status"] == "needs_guest_details"
     assert journey["next_action"] == "request_missing_guest_details"
