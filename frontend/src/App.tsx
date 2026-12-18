@@ -40,7 +40,7 @@ export default function App(){
   if(fromDate) params.set('from_date',fromDate);
   if(toDate) params.set('to_date',toDate);
   setReportLoading(true); setReportError('');
-  fetch('/api/v1/reports/summary'+(params.size?'?'+params.toString():''),{signal:controller.signal})
+  const query=params.toString();\n  fetch('/api/v1/reports/summary'+(query?'?'+query:''),{signal:controller.signal})
    .then(async response=>{if(!response.ok){const body=await response.json().catch(()=>({}));throw new Error(body.detail||'Could not load reporting data.')}return response.json()})
    .then(data=>setReport(data)).catch(error=>{if(error.name!=='AbortError')setReportError(error.message||'Could not connect to the reporting API.')})
    .finally(()=>{if(!controller.signal.aborted)setReportLoading(false)});
