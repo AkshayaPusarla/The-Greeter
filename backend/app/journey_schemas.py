@@ -1,8 +1,14 @@
 from datetime import datetime
 from typing import Literal
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-JourneyStatus = Literal["reservation_received","reservation_updated","reservation_cancelled","ready_for_routing","needs_guest_details","awaiting_guest_response","awaiting_partner","partner_alternate_offered","experience_confirmed","experience_declined","closed"]
+JourneyStatus = Literal[
+    "reservation_received", "reservation_updated", "reservation_cancelled",
+    "ready_for_routing", "needs_guest_details", "needs_registry_review",
+    "outside_operating_hours", "ineligible", "no_route",
+    "awaiting_guest_response", "awaiting_partner", "partner_alternate_offered",
+    "experience_confirmed", "experience_declined", "closed"
+]
 
 class JourneyUpdateIn(BaseModel):
     status: JourneyStatus | None = None
@@ -10,6 +16,18 @@ class JourneyUpdateIn(BaseModel):
     experience_type: Literal["golf", "spa"] | None = None
     guest_details: dict | None = None
     missing_fields: list[str] | None = None
+
+class JourneyRouteResolveIn(BaseModel):
+    requested_at: datetime
+    guest_is_member: bool = False
+    handicap: str | None = Field(default=None, max_length=80)
+
+    @field_validator("requested_at")
+    @classmethod
+    def require_timezone(cls, value):
+        if value.tzinfo is None or value.utcoffset() is None:
+            raise ValueError("requested_at must include a timezone offset.")
+        return value
 
 class JourneyOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
