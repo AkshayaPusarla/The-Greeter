@@ -263,7 +263,7 @@ def seed():
             if partner_outcome is not None:
                 request_status = {
                     "confirm": "confirmed", "decline": "declined",
-                    "pending": "submitted", "alternate": "alternate_offered",
+                    "pending": "simulated_submitted", "alternate": "alternate_offered",
                 }[partner_outcome]
                 request = PartnerRequest(
                     journey_id=journey.id, route_type=route_type,
