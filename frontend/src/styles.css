@@ -59,3 +59,28 @@
 .registry-verified{color:#426b45}
 .report-error{color:#8d4e39}
 button:disabled{opacity:.55;cursor:not-allowed}
+
+
+/* Route resolution results and accessible high-contrast text */
+.route-result{margin-top:13px;padding:14px;border:1px solid #cbd5c8;border-radius:10px;background:#f3f5ef;color:#263b2d}
+.route-result-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;color:#263b2d;font-size:12px}
+.route-status{display:inline-flex;align-items:center;padding:6px 9px;border-radius:7px;font-size:9px;font-weight:800;text-transform:capitalize}
+.route-status.good{background:#dcebdd;color:#20552d}.route-status.pending{background:#f8edcf;color:#70500b}.route-status.bad{background:#f4dfd8;color:#873c2c}
+.route-result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.route-result-grid>div{display:flex;flex-direction:column;gap:4px;padding:9px;background:#fff;border:1px solid #dce3d9;border-radius:7px;min-width:0}
+.route-result-grid small,.route-fields small{font-size:9px;color:#526456;font-weight:700}
+.route-result-grid b{font-size:11px;color:#263b2d;text-transform:capitalize;overflow-wrap:anywhere}
+.route-reason{font-size:11px;line-height:1.6;color:#34483a;margin:12px 0}
+.route-fields,.route-missing,.route-next{padding:10px;border-radius:7px;margin-top:8px;background:#fff;border:1px solid #dce3d9}
+.route-fields p,.route-missing p{font-size:10px;line-height:1.5;color:#34483a;margin:5px 0 0;text-transform:capitalize}
+.route-missing{background:#fff2e9;border-color:#e9c7b5}.route-missing b{font-size:10px;color:#813d29}
+.route-next{font-size:10px;line-height:1.6;color:#263b2d;background:#e8eee5}
+.workflow-section h3{color:#344b39}.workflow-muted,.workflow-field,.workflow-inline label{color:#526456}
+.workflow-error{background:#f8e7df;color:#7e3525;border:1px solid #e5c0b2}
+.message-card,.request-card,.response-card{border-color:#d9e0d5;background:#fff}
+.message-meta,.response-card p,.request-card small,.response-card small{color:#46594a}
+.message-subject,.message-body{border-color:#cbd5c8;color:#263b2d;background:#fff}
+.message-body::placeholder,.search input::placeholder{color:#59685d;opacity:1}
+.report-empty,.report-footnote{color:#59685d}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #365b49;outline-offset:2px}
+@media(max-width:560px){.route-result-grid{grid-template-columns:1fr}}
