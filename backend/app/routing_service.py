@@ -29,6 +29,8 @@ def upsert_registry_entry(db: Session, payload: ResortRegistryIn) -> ResortRegis
     entry.partner_name = payload.partner_name
     entry.timezone = payload.timezone
     entry.route_type = payload.route_type
+    entry.relationship_status = payload.relationship_status
+    entry.relationship_evidence = payload.relationship_evidence
     entry.contact_method = payload.contact_method
     entry.contact_value = payload.contact_value
     entry.operating_days = _json(payload.operating_days)
@@ -58,6 +60,8 @@ def serialize_registry_entry(entry: ResortRegistryEntry) -> dict:
         "partner_name": entry.partner_name,
         "timezone": entry.timezone,
         "route_type": entry.route_type,
+        "relationship_status": entry.relationship_status,
+        "relationship_evidence": entry.relationship_evidence,
         "contact_method": entry.contact_method,
         "contact_value": entry.contact_value,
         "operating_days": json.loads(entry.operating_days),
