@@ -11,3 +11,51 @@
 
 .workflow-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:15px;align-items:start}.workflow-section{border-top:1px solid #edf0e8;padding:16px 0;margin-top:12px}.workflow-section h3{font-size:12px;color:#526456;margin:0 0 8px}.workflow-muted{font-size:10px;color:#89968b;line-height:1.6}.workflow-field,.workflow-inline label{display:flex;flex-direction:column;gap:6px;font-size:9px;color:#879286}.workflow-field select,.workflow-inline select{border:1px solid #e5e8df;background:#fffefa;border-radius:8px;padding:9px;color:#536256;font:inherit}.workflow-inline{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin:12px 0}.permission-grid{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0}.permission-grid label{display:flex;gap:7px;align-items:center;font-size:10px;color:#647466}.permission-grid input{accent-color:#668468}.message-card,.request-card,.response-card{border:1px solid #edf0e8;border-radius:10px;padding:12px;margin:10px 0;background:#fffefa}.message-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px;font-size:9px;color:#5b6c5e;text-transform:capitalize}.message-subject,.message-body{display:block;width:100%;box-sizing:border-box;border:1px solid #e8ebe3;border-radius:8px;padding:10px;background:#fff;color:#526256;font:10px/1.6 Arial,sans-serif;margin:8px 0}.message-body{min-height:100px;resize:vertical}.compact-textarea{min-height:62px}.response-card p{font-size:10px;color:#657568}.response-card small,.request-card small{display:block;font-size:9px;color:#89968b;line-height:1.6;margin:7px 0}.workflow-error{background:#fbf0eb;color:#a06450;border-radius:8px;padding:11px;font-size:10px;margin:10px 0}.request-card .primary{margin-top:9px}.workflow-side .decision{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.workflow-side .decision button,.workflow-layout button{font-size:9px;padding:9px 11px}
 @media(max-width:1050px){.workflow-layout{grid-template-columns:1fr}}@media(max-width:560px){.workflow-inline{align-items:stretch;flex-direction:column}.workflow-inline label,.workflow-inline button{width:100%}.permission-grid{flex-direction:column;gap:10px}}
+
+
+/* Accessibility: strengthen muted text contrast across the interface */
+:root{--muted:#59685d}
+.brand small,.workspace small,.profile small,.nav-group,.sidebar nav button,.help small,
+.crumb,.top-actions button,.heading>div>small,.eyebrow,.heading p,.section-title p,.panel-head p,
+.welcome small,.welcome p,.metric-label,.metric small,.chart-y,.bars small,.legend,
+.attention,.attention small,.journey-row small,.facts small,.registry-row small,
+.date,.soft-tag,.pill,.report-empty,.report-footnote,.workflow-muted,.workflow-field,
+.workflow-inline label,.response-card small,.request-card small,.report-line,
+.report-table-head,.report-table-row,.settings label small,.help{color:#59685d}
+.brand small,.nav-group,.heading>div>small,.eyebrow,.chart-y,.bars small,.legend,
+.facts small,.registry-row small,.metric small,.attention small,.journey-row small,
+.report-table-head{color:#59685d}
+.sidebar nav button{color:#4f6054}
+.sidebar nav button.active{color:#294b37}
+.sidebar nav button:hover{color:#294b37}
+.topbar .crumb{color:#59685d}
+.topbar .crumb b{color:#34483a}
+.top-actions button{color:#526456}
+.demo{color:#365b49}
+.heading>div>small{color:#536b57}
+.heading p,.section-title p,.panel-head p{color:#5f6e62}
+.welcome small,.welcome p{color:#526b55}
+.welcome p{color:#4f6252}
+.link{color:#365b49}
+.metric-label{color:#526256}
+.metric small{color:#59685d}
+.date,.soft-tag{color:#526456}
+.attention{color:#526456}
+.attention small{color:#59685d}
+.journey-row small,.facts small,.registry-row small{color:#59685d}
+.pill{color:#526456}
+.pill.needs-review,.pill.needs-attention{color:#8e513d}
+.pill.awaiting-desk{color:#80652c}
+.pill.awaiting-guest{color:#4f687f}
+.pill.confirmed{color:#426b45}
+.search{color:#59685d}
+.search input{color:#34483a}
+.search input::placeholder,.message-body::placeholder{color:#68766a;opacity:1}
+.report-empty,.report-footnote,.workflow-muted{color:#59685d}
+.workflow-field,.workflow-inline label{color:#526256}
+.message-meta,.response-card p,.request-card small{color:#526256}
+.settings label small{color:#59685d}
+.registry-unverified{color:#8d4e39}
+.registry-verified{color:#426b45}
+.report-error{color:#8d4e39}
+button:disabled{opacity:.55;cursor:not-allowed}
