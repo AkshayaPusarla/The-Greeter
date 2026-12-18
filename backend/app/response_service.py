@@ -1,12 +1,11 @@
 import json
 import re
 from sqlalchemy import select
-from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from .models import GuestJourney
 from .outreach_models import OutreachMessage, CommunicationAudit
 from .response_models import GuestResponse
-from .outreach_service import _preference, stop_communications
+from .outreach_service import stop_communications
 
 class GuestResponseRuleError(Exception):
     pass
@@ -16,23 +15,23 @@ WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", 
 def interpret_guest_text(value: str) -> dict:
     text = value.strip()
     lower = text.lower()
-    if re.search(r"\\b(stop|unsubscribe|opt out|opt-out)\\b", lower):
+    if re.search(r"\b(stop|unsubscribe|opt out|opt-out)\b", lower):
         return {"intent": "stop", "details": {}, "requires_operator_review": False}
-    if re.search(r"\\b(no thanks|not interested|don't want|do not want|cancel|decline)\\b", lower):
+    if re.search(r"\b(no thanks|not interested|don't want|do not want|cancel|decline)\b", lower):
         return {"intent": "declined", "details": {}, "requires_operator_review": False}
     details = {}
-    day = next((day for day in WEEKDAYS if re.search(rf"\\b{day.lower()}\\b", lower)), None)
+    day = next((day for day in WEEKDAYS if re.search(rf"\b{day.lower()}\b", lower)), None)
     if day:
         details["preferred_day"] = day
-    time_match = re.search(r"\\b(\\d{1,2}(?::\\d{2})?\\s?(?:am|pm))\\b", lower)
+    time_match = re.search(r"\b(\d{1,2}(?::\d{2})?\s?(?:am|pm))\b", lower)
     if time_match:
-        details["preferred_time"] = re.sub(r"\\s+", "", time_match.group(1)).upper()
-    player_match = re.search(r"\\b(?:for|party of|players?[: ]*)\\s*(\\d{1,2})\\b|\\b(\\d{1,2})\\s+players?\\b", lower)
+        details["preferred_time"] = re.sub(r"\s+", "", time_match.group(1)).upper()
+    player_match = re.search(r"\b(?:for|party of|players?[: ]*)\s*(\d{1,2})\b|\b(\d{1,2})\s+players?\b", lower)
     if player_match:
         count = next((group for group in player_match.groups() if group), None)
         if count:
             details["player_count"] = int(count)
-    if re.search(r"\\b(yes|yeah|sure|interested|please|sounds good|that works)\\b", lower):
+    if re.search(r"\b(yes|yeah|sure|interested|please|sounds good|that works)\b", lower):
         return {"intent": "interested", "details": details, "requires_operator_review": False}
     if details:
         return {"intent": "providing_details", "details": details, "requires_operator_review": False}
