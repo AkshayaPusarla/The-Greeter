@@ -18,6 +18,8 @@ class ResortRegistryEntry(Base):
     partner_name: Mapped[str | None] = mapped_column(String(180), nullable=True)
     timezone: Mapped[str] = mapped_column(String(80), default="UTC")
     route_type: Mapped[str] = mapped_column(String(40), default="no_route")
+    relationship_status: Mapped[str] = mapped_column(String(24), default="unconfirmed")
+    relationship_evidence: Mapped[str | None] = mapped_column(Text, nullable=True)
     contact_method: Mapped[str | None] = mapped_column(String(40), nullable=True)
     contact_value: Mapped[str | None] = mapped_column(String(255), nullable=True)
     operating_days: Mapped[str] = mapped_column(Text, default='["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]')
