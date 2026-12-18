@@ -92,3 +92,14 @@ A ready_for_routing journey is only ready for a human-reviewed next step. This e
 - Edit with `PATCH /api/v1/outreach/{message_id}`, approve with `POST /api/v1/outreach/{message_id}/approve`, then use `POST /api/v1/outreach/{message_id}/simulate-send`.
 - Final outcome messages are audit logged. A simulated send sets the journey next action to `outcome_communicated`; it does not send a real email or SMS.
 
+## Phase 9 — Dashboard and reporting
+- GET `/api/v1/reports/summary` returns KPIs, journey status distribution, performance by resort, route and communication channel, and the current priority queue. Optional `from_date` and `to_date` query parameters filter records by their creation/receipt date.
+- Metrics are derived from local journey, guest response, partner request/decision, outreach and resort registry records. Response rate is the share of journeys with at least one captured guest response; attach rate is confirmed experiences divided by journeys in the selected period.
+- The frontend Insights & reports page now reads this API, supports date filters, and displays loading/error states rather than fabricated example figures. Vite proxies `/api` requests to the local FastAPI service.
+- Revenue is explicitly reported as unavailable: the current workflow does not capture confirmed experience amount and currency. No revenue is estimated or invented. Simulated sends are not counted as verified message delivery.
+- This is operational reporting over the POC's local records, not a live PMS, partner or payment integration.
+
+### Phase 9 API
+- GET `/api/v1/reports/summary`
+- Optional query parameters: `from_date=YYYY-MM-DD`, `to_date=YYYY-MM-DD`
+
