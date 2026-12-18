@@ -138,3 +138,18 @@ The seed script is idempotent: it skips if `DEMO-GTR-` reservations already exis
 - Resort Registry fetches `GET /api/v1/resort-registry` and displays actual partner, route, timezone and verification state.
 - Both modules show backend loading and connection-error states. No real guest or partner actions are performed by this integration step.
 - The remaining frontend modules are still awaiting API integration; Overview, Communication Hub and Fulfilment Queue actions should not yet be treated as fully live workflows.
+
+
+## Frontend workflow integration
+
+The Communication Hub now uses the existing backend APIs to manage the simulated guest workflow for a selected journey:
+
+- Configure email/SMS permissions and preferred channel; apply global STOP.
+- Create, edit, approve and simulate-send initial or follow-up guest messages.
+- Capture simulated guest replies and display interpreted intent, extracted details and missing fields.
+- Resolve the resort route, prepare and approve a partner request, and simulate submission.
+- Record simulated partner confirmation, alternate offer or decline; record guest acceptance/rejection of an alternate.
+- Prepare and approve final outcome messages only after a partner decision; view partner decisions and communication audit events.
+- Overview KPIs and guest journey lists load from the local backend; Insights & Reports remains connected to the reporting endpoint.
+
+All communication and partner actions are simulated. No real email/SMS is sent and no live golf reservation is created. Start the backend and frontend as described above, then use the Communication Hub to operate a journey end to end. The partner request requires a matching active, verified resort registry entry and complete required guest details.
