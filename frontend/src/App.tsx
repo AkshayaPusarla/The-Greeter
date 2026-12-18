@@ -62,6 +62,7 @@ export default function App(){
  const [preferences,setPreferences]=useState<any>(null),[outreach,setOutreach]=useState<any[]>([]),[guestResponses,setGuestResponses]=useState<any[]>([]),[partnerRequests,setPartnerRequests]=useState<any[]>([]),[partnerDecisions,setPartnerDecisions]=useState<any[]>([]),[communicationAudit,setCommunicationAudit]=useState<any[]>([]);
  const [workflowLoading,setWorkflowLoading]=useState(false),[workflowError,setWorkflowError]=useState('');
  const [responseText,setResponseText]=useState(''),[responseChannel,setResponseChannel]=useState<'email'|'sms'>('email');
+ const [routeRequestedDate,setRouteRequestedDate]=useState(''),[routeRequestedTime,setRouteRequestedTime]=useState('10:00'),[routeResolvedFor,setRouteResolvedFor]=useState('');
  const [operatorNotes,setOperatorNotes]=useState(''),[alternateDate,setAlternateDate]=useState('Friday'),[alternateTime,setAlternateTime]=useState('10:00 AM'),[decisionReference,setDecisionReference]=useState('DEMO-GOLF-001'),[approvalName,setApprovalName]=useState('Alexandra Reed');
  const filtered=useMemo(()=>journeys.filter(j=>(j.guest+' '+j.resort+' '+j.id+' '+j.status).toLowerCase().includes(search.toLowerCase())),[journeys,search]);
  const selectedRecord=journeyRecords.find(x=>String(x.id)===selected.id);
