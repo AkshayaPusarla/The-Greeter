@@ -55,3 +55,13 @@ A ready_for_routing journey is only ready for a human-reviewed next step. This e
 - POST /api/v1/outreach/{message_id}/simulate-send
 - POST /api/v1/journeys/{journey_id}/stop
 - GET /api/v1/journeys/{journey_id}/communication-audit
+
+ 
+## Phase 6 — Simulated guest response capture
+- POST /api/v1/journeys/{journey_id}/responses accepts a simulated email/SMS reply and stores it idempotently by external response ID.
+- GET /api/v1/journeys/{journey_id}/responses lists the captured conversation responses.
+- The deterministic interpreter recognises interested, providing-details, declined, STOP and ambiguous replies. It extracts weekday, clock time and player count when present.
+- Extracted details are merged into the journey; missing preferred day, preferred time and player count are recorded. Complete interest moves the journey to ready_for_routing with next action resolve_partner_route.
+- Ambiguous replies are flagged for operator review. Declines mark the experience declined. STOP globally suppresses email and SMS and closes the journey.
+- When a response references an outreach message, that message must belong to the journey, have simulated_sent status and use the same channel. Duplicate response IDs are rejected.
+- Response capture is simulated only. No inbox, SMS gateway, LLM, real guest communication, partner request or booking is connected. The current interpreter is deterministic rule-based parsing, not an AI model.
