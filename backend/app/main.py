@@ -18,10 +18,16 @@ from .outreach_service import (OutreachRuleError, get_preferences, update_prefer
 from .response_models import GuestResponse
 from .response_schemas import GuestResponseIn, GuestResponseOut
 from .response_service import GuestResponseRuleError, receive_guest_response, list_guest_responses
+from .partner_models import PartnerRequest, PartnerDeskDecision
+from .partner_schemas import (PartnerRequestCreateIn, PartnerRequestApproveIn,
+    PartnerDeskDecisionIn, AlternateResponseIn, PartnerRequestOut)
+from .partner_service import (PartnerWorkflowError, create_partner_request, get_partner_request,
+    list_partner_requests, approve_partner_request, simulate_partner_submission,
+    record_partner_decision, respond_to_alternate, list_partner_decisions)
 
 Base.metadata.create_all(bind=engine)
 ensure_sqlite_schema_compatibility(engine)
-app = FastAPI(title="The Greeter API", version="0.6.0",
+app = FastAPI(title="The Greeter API", version="0.7.0",
               description="Simulated reservation intake, deterministic routing and guest journey management for The Greeter POC.")
 
 @app.get("/api/health")
@@ -184,4 +190,76 @@ def get_guest_responses(journey_id: int, db: Session = Depends(get_db)):
     result = list_guest_responses(db, journey_id)
     if result is None:
         raise HTTPException(status_code=404, detail="Guest journey not found.")
+    return result
+
+ 
+@app.post("/api/v1/journeys/{journey_id}/partner-requests", response_model=PartnerRequestOut, status_code=status.HTTP_201_CREATED)
+def post_partner_request(journey_id: int, payload: PartnerRequestCreateIn, db: Session = Depends(get_db)):
+    try:
+        result = create_partner_request(db, journey_id, payload)
+    except PartnerWorkflowError as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
+    if result is None:
+        raise HTTPException(status_code=404, detail="Guest journey not found.")
+    return result
+
+@app.get("/api/v1/journeys/{journey_id}/partner-requests", response_model=list[PartnerRequestOut])
+def get_partner_requests(journey_id: int, db: Session = Depends(get_db)):
+    result = list_partner_requests(db, journey_id)
+    if result is None:
+        raise HTTPException(status_code=404, detail="Guest journey not found.")
+    return result
+
+@app.get("/api/v1/partner-requests/{request_id}", response_model=PartnerRequestOut)
+def get_partner_request_detail(request_id: int, db: Session = Depends(get_db)):
+    result = get_partner_request(db, request_id)
+    if result is None:
+        raise HTTPException(status_code=404, detail="Partner request not found.")
+    return result
+
+@app.post("/api/v1/partner-requests/{request_id}/approve", response_model=PartnerRequestOut)
+def post_partner_request_approval(request_id: int, payload: PartnerRequestApproveIn, db: Session = Depends(get_db)):
+    try:
+        result = approve_partner_request(db, request_id, payload)
+    except PartnerWorkflowError as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
+    if result is None:
+        raise HTTPException(status_code=404, detail="Partner request not found.")
+    return result
+
+@app.post("/api/v1/partner-requests/{request_id}/simulate-submit", response_model=PartnerRequestOut)
+def post_partner_request_submission(request_id: int, db: Session = Depends(get_db)):
+    try:
+        result = simulate_partner_submission(db, request_id)
+    except PartnerWorkflowError as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
+    if result is None:
+        raise HTTPException(status_code=404, detail="Partner request not found.")
+    return result
+
+@app.post("/api/v1/partner-requests/{request_id}/desk-decision", response_model=PartnerRequestOut)
+def post_partner_desk_decision(request_id: int, payload: PartnerDeskDecisionIn, db: Session = Depends(get_db)):
+    try:
+        result = record_partner_decision(db, request_id, payload)
+    except PartnerWorkflowError as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
+    if result is None:
+        raise HTTPException(status_code=404, detail="Partner request not found.")
+    return result
+
+@app.post("/api/v1/partner-requests/{request_id}/alternate-response", response_model=PartnerRequestOut)
+def post_alternate_response(request_id: int, payload: AlternateResponseIn, db: Session = Depends(get_db)):
+    try:
+        result = respond_to_alternate(db, request_id, payload)
+    except PartnerWorkflowError as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
+    if result is None:
+        raise HTTPException(status_code=404, detail="Partner request not found.")
+    return result
+
+@app.get("/api/v1/partner-requests/{request_id}/decisions")
+def get_partner_request_decisions(request_id: int, db: Session = Depends(get_db)):
+    result = list_partner_decisions(db, request_id)
+    if result is None:
+        raise HTTPException(status_code=404, detail="Partner request not found.")
     return result
