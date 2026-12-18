@@ -181,3 +181,17 @@ def test_journey_route_resolution_rejects_naive_requested_at():
         "requested_at": "2026-12-21T10:00:00"
     })
     assert response.status_code == 422
+
+ 
+def test_journey_route_resolution_requests_player_count_when_missing():
+    journey_id = create_journey()
+    assert client.post("/api/v1/resort-registry", json=registry_payload()).status_code == 201
+    response = client.post(f"/api/v1/journeys/{journey_id}/resolve-route", json={
+        "requested_at": "2026-12-21T10:00:00-05:00"
+    })
+    assert response.status_code == 200
+    journey = response.json()
+    assert journey["route_decision"]["decision"] == "needs_guest_details"
+    assert journey["missing_fields"] == ["player_count", "preferred_day"]
+    assert journey["status"] == "needs_guest_details"
+    assert journey["next_action"] == "request_missing_guest_details"
