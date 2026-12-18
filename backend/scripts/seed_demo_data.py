@@ -70,10 +70,10 @@ GUESTS = [
 JOURNEY_CASES = [
     ("experience_confirmed", "outcome_communicated", "phone", "email", "confirm"),
     ("experience_confirmed", "communicate_partner_confirmed_outcome", "email", "email", "confirm"),
-    ("experience_confirmed", "outcome_communicated", "partner_online", "sms", "confirm"),
+    ("experience_confirmed", "outcome_communicated", "phone", "sms", "confirm"),
     ("experience_confirmed", "communicate_partner_confirmed_outcome", "request_form", "email", "confirm"),
     ("experience_declined", "communicate_partner_decline", "phone", "email", "decline"),
-    ("experience_declined", "communicate_guest_rejected_alternate", "ballot", "sms", "decline"),
+    ("experience_declined", "communicate_guest_rejected_alternate", "email", "sms", "decline"),
     ("reservation_cancelled", "close_cancelled_journey", "email", None, None),
     ("awaiting_partner", "await_partner_desk_decision", "email", "email", "pending"),
     ("no_route", "operator_review_alternative_process", "no_route", None, None),
@@ -126,7 +126,10 @@ def seed():
             db.add(guest)
             db.flush()
 
-            resort_index = index % len(RESORTS)
+            # Keep each seeded journey's route aligned with the registry route it exercises.
+            # Desk-decision demo cases use desk-task routes; link/ballot/walk-up cases
+            # remain separate informational/guest-facing route examples.
+            resort_index = next((i for i, item in enumerate(RESORTS) if item["route"] == route_type), len(RESORTS) - 1)
             resort_data = RESORTS[resort_index]
             resort = resort_rows[resort_data["external_id"]]
             case = JOURNEY_CASES[index]
