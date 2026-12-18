@@ -41,3 +41,7 @@ Maintain the resort/partner registry and nine route types. Routes require active
 Each new reservation creates one golf journey, prefilled with guest contact details and the full simulated reservation event as evidence. Journeys track status, experience type, missing fields, next action and latest source event. Reservation updates refresh the evidence; cancellation marks the journey for closure. Journey list, detail and update APIs are available.
 
 All data is local demo data. No real guest communication, live partner requests, external forms or bookings occur.
+
+ 
+## Phase 4 — Journey-integrated route resolution
+Resolve each journey against its resort's verified partner registry. Route outcomes, missing guest details, eligibility and operating-hour checks are stored on the journey with a deterministic next action. A complete route becomes ready for human review; no partner communication or booking is performed.
