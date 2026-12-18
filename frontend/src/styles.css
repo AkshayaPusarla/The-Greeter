@@ -315,3 +315,38 @@ table th,table td{font-size:13px;color:#293e30}
  .workflow-section h3{font-size:15px}
  .workflow-muted,.workflow-section p{font-size:12px}
 }
+
+
+/* Guest list and customer details: readable at normal desktop zoom */
+.journey-layout{grid-template-columns:minmax(420px,1.05fr) minmax(480px,1fr);gap:20px;align-items:start}
+.list-panel{min-width:0}
+.list-panel .panel-head h2{font-size:23px;color:#172b1e}
+.list-panel .panel-head p{font-size:14px;color:#304637!important}
+.list-panel .search{padding:13px 14px;gap:11px;border-color:#cbd5c9;margin:14px 0 12px;color:#344b39}
+.list-panel .search input{font-size:14px!important;color:#1b3022!important}
+.list-panel .search input::placeholder{font-size:13px;color:#526456!important;opacity:1}
+.journey-row{gap:13px;padding:16px 9px;min-height:76px;border-bottom:1px solid #dfe5dc}
+.journey-row.selected{padding-left:12px;background:#e9f0e7;outline:1px solid #d2dfd0}
+.journey-row .avatar{width:42px;height:42px;font-size:12px;flex:0 0 42px}
+.journey-row>span:nth-child(2){gap:5px}
+.journey-row b{font-size:14px!important;font-weight:700;color:#1b3022!important;line-height:1.35}
+.journey-row small{font-size:11px!important;color:#405346!important;line-height:1.4}
+.journey-row .pill,.list-panel .pill{font-size:11px!important;font-weight:700;padding:7px 9px;color:#273e2e}
+.pill.needs-review,.pill.needs-attention{color:#773c29!important}
+.pill.awaiting-desk{color:#6a4b0b!important}
+.pill.awaiting-guest{color:#294b64!important}
+.pill.confirmed{color:#245631!important}
+.detail .panel-head h2{font-size:25px;color:#172b1e}
+.detail .panel-head p{font-size:14px;color:#344a39!important}
+.detail .eyebrow{font-size:11px;color:#405346!important}
+.detail h3{font-size:14px!important;color:#1d3325!important}
+.facts{gap:18px;padding:18px 0}
+.facts small{font-size:10px!important;color:#405346!important}
+.facts b{font-size:13px!important;color:#1f3427!important}
+.answer{font-size:13px!important;color:#405346!important;padding:12px 0}
+.answer b{font-size:13px;color:#1f3427!important}
+.rule-note{color:#294b35}
+.rule-note b{font-size:12px;color:#203629}
+.rule-note small{font-size:11px;color:#405346!important;line-height:1.5}
+@media(max-width:1100px){.journey-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.journey-row{flex-wrap:wrap}.journey-row .pill{margin-left:55px}.list-panel .panel-head h2{font-size:21px}}
