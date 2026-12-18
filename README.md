@@ -165,3 +165,8 @@ All communication and partner actions are simulated. No real email/SMS is sent a
 ## Current scope and AI roadmap
 
 The current release is deterministic and human-controlled. It does not call an LLM. Future AI work is planned as optional assistance for guest message drafts, guest reply extraction, operator explanations and proposed partner reply parsing. Consent, STOP, route eligibility, operator approvals and partner confirmation remain deterministic backend controls. See the AI integration plan before adding a provider or API key.
+
+
+## Registry and route semantics
+
+See [docs/REGISTRY_AND_ROUTE_MODEL.md](docs/REGISTRY_AND_ROUTE_MODEL.md) for the handbook's nine route types, the distinction between commercial relationship evidence and route verification, and the route-specific POC boundaries.
