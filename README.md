@@ -65,3 +65,15 @@ Resolve each journey against its resort's verified partner registry. Route outco
 - POST /api/v1/outreach/{message_id}/simulate-send
 - POST /api/v1/journeys/{journey_id}/stop
 - GET /api/v1/journeys/{journey_id}/communication-audit
+
+ 
+## Phase 6 — Guest response capture and interpretation
+- Simulated inbound email/SMS responses are stored against a journey and deduplicated by response ID.
+- A deterministic interpreter identifies interested, providing-details, declined, STOP and ambiguous replies, and extracts weekday, time and player count.
+- Journey details and missing fields are updated. Complete interest advances to route resolution; incomplete replies request missing details; ambiguous replies require operator review.
+- STOP globally suppresses both channels. Referenced outreach messages must be simulated-sent and match the response channel.
+- This is rule-based demo parsing only: no real inbox/SMS integration, external LLM, partner request or booking is connected.
+
+### Phase 6 API
+- POST /api/v1/journeys/{journey_id}/responses
+- GET /api/v1/journeys/{journey_id}/responses
