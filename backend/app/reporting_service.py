@@ -106,6 +106,35 @@ def build_report_summary(db: Session, from_date: date | None = None, to_date: da
                 "next_action": journey.next_action,
                 "updated_at": journey.updated_at,
             })
+    revenue_totals = defaultdict(float)
+    confirmed_requests = 0
+    revenue_records = 0
+    for journey in journeys:
+        for request in requests_by_journey.get(journey.id, []):
+            decisions = sorted(decisions_by_request.get(request.id, []),
+                               key=lambda x: (x.created_at, x.id))
+            if not decisions or decisions[-1].decision != "confirm":
+                continue
+            confirmed_requests += 1
+            try:
+                details = json.loads(decisions[-1].details or "{}")
+                amount = details.get("confirmed_amount", details.get("amount"))
+                currency = details.get("currency")
+                if amount is None or not currency:
+                    continue
+                numeric_amount = float(amount)
+                if numeric_amount < 0:
+                    continue
+                revenue_totals[str(currency).upper()] += numeric_amount
+                revenue_records += 1
+            except (TypeError, ValueError):
+                continue
+    revenue_available = revenue_records > 0
+    revenue_by_currency = [
+        {"currency": currency, "amount": round(amount, 2)}
+        for currency, amount in sorted(revenue_totals.items())
+    ]
+    single_currency = len(revenue_by_currency) == 1
     registry_entries = db.scalars(select(ResortRegistryEntry)).all()
     return {
         "period": {"from_date": from_date, "to_date": to_date},
@@ -130,9 +159,13 @@ def build_report_summary(db: Session, from_date: date | None = None, to_date: da
         "performance_by_channel": sorted(channel_rows.values(), key=lambda x: x["channel"]),
         "priority_queue": queue[:20],
         "revenue": {
-            "available": False,
-            "amount": None,
-            "currency": None,
-            "reason": "Revenue cannot be calculated yet because partner-confirmed experience amounts and currency are not captured in the current data model."
+            "available": revenue_available,
+            "amount": revenue_by_currency[0]["amount"] if single_currency else None,
+            "currency": revenue_by_currency[0]["currency"] if single_currency else None,
+            "totals_by_currency": revenue_by_currency,
+            "confirmed_requests": confirmed_requests,
+            "requests_with_amount": revenue_records,
+            "missing_amounts": confirmed_requests - revenue_records,
+            "reason": None if revenue_available else "Revenue is unavailable until a partner-confirmed decision includes confirmed_amount and currency in its details."
         },
     }
