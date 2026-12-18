@@ -107,6 +107,11 @@ def resolve_route(db: Session, request: RouteResolveIn) -> dict:
         return finish("needs_registry_review", "No registry entry exists for this resort.")
     if not entry.active:
         return finish("needs_registry_review", "The registry entry is inactive.", name=entry.resort_name)
+    if entry.relationship_status != "active":
+        reason = ("The resort/golf-partner commercial relationship is inactive."
+                  if entry.relationship_status == "inactive"
+                  else "The resort/golf-partner commercial relationship is unconfirmed; record evidence before routing.")
+        return finish("needs_registry_review", reason, name=entry.resort_name)
     if not entry.verified:
         return finish("needs_registry_review", "The partner route has not been verified by an authorised operator.", name=entry.resort_name)
     if entry.route_type == "no_route":
