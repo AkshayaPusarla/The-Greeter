@@ -1,4 +1,4 @@
-from fastapi import Depends, FastAPI, HTTPException, status
+from datetime import date\nfrom fastapi import Depends, FastAPI, HTTPException, Query, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from .database import Base, engine, get_db, ensure_sqlite_schema_compatibility
@@ -21,16 +21,16 @@ from .response_service import GuestResponseRuleError, receive_guest_response, li
 from .partner_models import PartnerRequest, PartnerDeskDecision
 from .partner_schemas import (PartnerRequestCreateIn, PartnerRequestApproveIn,
     PartnerDeskDecisionIn, AlternateResponseIn, PartnerRequestOut)
-from .partner_service import (PartnerWorkflowError, create_partner_request, get_partner_request,
+from .reporting_service import build_report_summary\nfrom .partner_service import (PartnerWorkflowError, create_partner_request, get_partner_request,
     list_partner_requests, approve_partner_request, simulate_partner_submission,
     record_partner_decision, respond_to_alternate, list_partner_decisions)
 
 Base.metadata.create_all(bind=engine)
 ensure_sqlite_schema_compatibility(engine)
-app = FastAPI(title="The Greeter API", version="0.8.0",
+app = FastAPI(title="The Greeter API", version="0.9.0",
               description="Simulated reservation intake, deterministic routing and guest journey management for The Greeter POC.")
 
-@app.get("/api/health")
+@app.get("/api/v1/reports/summary")\ndef get_reporting_summary(\n    from_date: date | None = Query(default=None),\n    to_date: date | None = Query(default=None),\n    db: Session = Depends(get_db),\n):\n    if from_date and to_date and from_date > to_date:\n        raise HTTPException(status_code=422, detail="from_date must be on or before to_date.")\n    return build_report_summary(db, from_date=from_date, to_date=to_date)\n\n@app.get("/api/health")
 def health():
     return {"status":"ok","environment":"demo"}
 
