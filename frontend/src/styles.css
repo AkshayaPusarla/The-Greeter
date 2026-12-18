@@ -84,3 +84,5 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .report-empty,.report-footnote{color:#59685d}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #365b49;outline-offset:2px}
 @media(max-width:560px){.route-result-grid{grid-template-columns:1fr}}
+
+.route-request-time{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.route-request-time label{display:flex;flex-direction:column;gap:6px;font-size:10px;font-weight:700;color:#344b39}.route-request-time input{border:1px solid #cbd5c8;border-radius:8px;padding:9px;background:#fff;color:#263b2d;font:11px Arial,sans-serif}.route-request-time small{grid-column:1/-1;color:#526456;font-size:9px}@media(max-width:560px){.route-request-time{grid-template-columns:1fr}}
