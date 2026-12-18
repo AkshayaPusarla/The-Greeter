@@ -38,6 +38,8 @@ def registry_payload(**overrides):
         "language": "en",
         "active": True,
         "verified": True,
+        "relationship_status": "active",
+        "relationship_evidence": "Signed agreement recorded in test fixture.",
     }
     payload.update(overrides)
     return ResortRegistryIn(**payload)
@@ -60,6 +62,13 @@ def test_relationship_is_unconfirmed_by_default(db):
     entry = upsert_registry_entry(db, payload)
     assert entry.relationship_status == "unconfirmed"
     assert entry.verified is False
+
+
+def test_unconfirmed_relationship_cannot_be_routed(db):
+    upsert_registry_entry(db, registry_payload(relationship_status="unconfirmed", relationship_evidence=None))
+    result = resolve_route(db, resolve_payload())
+    assert result["decision"] == "needs_registry_review"
+    assert "relationship is unconfirmed" in result["reason"]
 
 
 def test_registry_entry_is_unverified_by_default(db):
@@ -113,6 +122,11 @@ def test_route_decisions_are_audited(db):
     logs = db.scalars(select(RouteDecisionLog)).all()
     assert len(logs) == 1
     assert logs[0].decision == "route_selected"
+
+
+def test_active_relationship_requires_evidence():
+    with pytest.raises(ValueError):
+        registry_payload(relationship_status="active", relationship_evidence=None)
 
 
 def test_registry_upsert_updates_relationship_evidence(db):
