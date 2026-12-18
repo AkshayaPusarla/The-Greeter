@@ -60,7 +60,7 @@ class ResortRegistryOut(BaseModel):
 class RouteResolveIn(BaseModel):
     resort_external_id: str = Field(min_length=1, max_length=100)
     requested_at: datetime
-    player_count: int = Field(default=2, ge=1, le=8)
+    player_count: int | None = Field(default=2, ge=1, le=8)
     guest_is_member: bool = False
     handicap: str | None = None
     guest_details: dict = Field(default_factory=dict)
@@ -75,7 +75,7 @@ class RouteResolveIn(BaseModel):
 class RouteDecisionOut(BaseModel):
     resort_external_id: str
     resort_name: str | None
-    decision: Literal["route_selected", "needs_registry_review", "ineligible", "outside_operating_hours", "no_route"]
+    decision: Literal["route_selected", "needs_registry_review", "needs_guest_details", "ineligible", "outside_operating_hours", "no_route"]
     route_type: str | None
     partner_name: str | None
     required_fields: list[str]
