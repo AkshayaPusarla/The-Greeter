@@ -175,3 +175,15 @@ def list_outreach(db: Session, journey_id: int):
     rows = db.scalars(select(OutreachMessage).where(OutreachMessage.journey_id == journey_id)
                       .order_by(OutreachMessage.touch_number)).all()
     return [serialize_message(row) for row in rows]
+
+
+def list_communication_audit(db: Session, journey_id: int):
+    if _journey(db, journey_id) is None:
+        return None
+    rows = db.scalars(select(CommunicationAudit).where(CommunicationAudit.journey_id == journey_id)
+                      .order_by(CommunicationAudit.created_at, CommunicationAudit.id)).all()
+    return [{
+        "id": row.id, "journey_id": row.journey_id, "message_id": row.message_id,
+        "action": row.action, "actor": row.actor, "details": json.loads(row.details or "{}"),
+        "created_at": row.created_at
+    } for row in rows]
