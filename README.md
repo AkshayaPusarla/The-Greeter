@@ -77,3 +77,22 @@ Resolve each journey against its resort's verified partner registry. Route outco
 ### Phase 6 API
 - POST /api/v1/journeys/{journey_id}/responses
 - GET /api/v1/journeys/{journey_id}/responses
+
+ 
+## Phase 7 — Partner request and desk decision workflow
+- A partner request can be prepared only for a journey with a verified, eligible route and no missing required guest fields. The request snapshots guest, stay, experience, requested time, route and partner contact details.
+- A human operator must approve the draft before simulated submission. Submission only changes local demo state; it does not contact a partner, open a real form, send email or make a booking.
+- A simulated partner desk can return confirm, alternate or decline only after submission. Every desk decision is retained in decision history and communication audit.
+- Only a partner desk confirmation changes the journey to experience_confirmed. A guest saying yes or accepting an alternate is not a booking confirmation.
+- An alternate offer requires details and guest acceptance/rejection. Acceptance moves the request to alternate_accepted and requires operator review before simulated resubmission; the partner must confirm again before the journey is confirmed.
+- All requests and decisions are simulated demo records. No real partner integration or live tee-sheet is connected.
+
+### Phase 7 API
+- POST /api/v1/journeys/{journey_id}/partner-requests
+- GET /api/v1/journeys/{journey_id}/partner-requests
+- GET /api/v1/partner-requests/{request_id}
+- POST /api/v1/partner-requests/{request_id}/approve
+- POST /api/v1/partner-requests/{request_id}/simulate-submit
+- POST /api/v1/partner-requests/{request_id}/desk-decision
+- POST /api/v1/partner-requests/{request_id}/alternate-response
+- GET /api/v1/partner-requests/{request_id}/decisions
