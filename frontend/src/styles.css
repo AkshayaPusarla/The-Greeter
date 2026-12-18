@@ -134,3 +134,66 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .history-item b{font-size:10px;color:#2d4735}
 .history-item small{font-size:9px;line-height:1.5;color:#58695c}
 .request-card .soft-tag{font-size:9px;line-height:1.4;max-width:190px;text-align:right;white-space:normal}
+
+
+/* Stronger global text contrast: readable labels, helper text and history */
+:root{--ink:#1f3025;--muted:#45564a}
+body,.main,.content{color:#24352a}
+.brand small,.workspace small,.profile small,.help small,.nav-group,
+.crumb,.crumb b,.top-actions button,.heading>div>small,.eyebrow,
+.heading p,.section-title p,.panel-head p,.welcome small,.welcome p,
+.link,.metric-label,.metric small,.chart-y,.bars small,.legend,
+.attention,.attention small,.journey-row small,.facts small,
+.registry-row small,.date,.soft-tag,.pill,.report-empty,.report-footnote,
+.workflow-muted,.workflow-field,.workflow-inline label,.response-card small,
+.request-card small,.report-line,.report-table-head,.report-table-row,
+.settings label small,.help,.workflow-guide p,.workflow-guide-foot,
+.workflow-step small,.workflow-step-count,.history-details>summary small,
+.history-item small,.route-request-time small{
+ color:#405346!important;
+}
+h1,h2,h3,h4,b,strong,label,.panel h2,.section-title h2,
+.workflow-section h3,.workflow-guide h2,.history-details>summary b,
+.history-item b,.route-result,.route-result b,.route-result small{
+ color:#203629;
+}
+.sidebar nav button{color:#35483b}
+.sidebar nav button.active,.sidebar nav button:hover{color:#203d2b}
+.sidebar nav em{color:#294b32}
+.topbar .crumb{color:#435448}
+.topbar .crumb b{color:#263b2e}
+.heading h1{color:#263d2e}
+.heading p,.section-title p,.panel-head p{color:#405346!important}
+.welcome small,.welcome p{color:#405746!important}
+.metric-label,.metric small{color:#405346!important}
+.date,.soft-tag{color:#3e5143!important}
+.attention,.journey-row small,.facts small,.registry-row small{color:#405346!important}
+.pill{color:#354a3b!important}
+.search,.search input{color:#263a2e}
+.search input::placeholder,.message-body::placeholder{color:#4b5d50!important;opacity:1}
+input,select,textarea{color:#24372b}
+input::placeholder,textarea::placeholder{color:#536458!important;opacity:1}
+button.quiet{color:#344a39;background:#e6ebe2;border-color:#cbd6c8}
+button:disabled{opacity:.72;color:#3f5145}
+.workflow-guide{color:#24372b}
+.workflow-guide h2{color:#203629}
+.workflow-guide p,.workflow-guide-foot{color:#405346!important}
+.workflow-step small{color:#405346}
+.workflow-step.current small{color:#203d2b}
+.workflow-step-count{color:#294b35}
+.workflow-section h3{color:#203d2b}
+.workflow-section p,.workflow-section small,.workflow-section label{color:#405346}
+.message-meta,.response-card p,.request-card small{color:#344a39!important}
+.message-subject,.message-body{color:#24372b!important;background:#fff;border-color:#bfcdbf}
+.route-result-grid small,.route-fields small{color:#3d5143!important}
+.route-result-grid b,.route-reason,.route-fields p,.route-missing p,.route-next{color:#263a2e!important}
+.history-details>summary b,.history-item b{color:#203629!important}
+.history-details>summary small,.history-item small{color:#405346!important}
+.history-count{color:#294b35!important;background:#dfe8dc}
+.response-card,.request-card,.message-card,.history-details{border-color:#cbd6c9}
+.registry-verified,.pill.confirmed{color:#245a32!important}
+.registry-unverified,.pill.needs-review,.pill.needs-attention{color:#873b29!important}
+.pill.awaiting-desk{color:#70500b!important}
+.pill.awaiting-guest{color:#31536e!important}
+.report-error,.workflow-error{color:#7b3022!important}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #315c43!important;outline-offset:2px}
