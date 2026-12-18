@@ -8,8 +8,8 @@ from .routing_models import ResortRegistryEntry, RouteDecisionLog
 from .routing_schemas import ResortRegistryIn, ResortRegistryOut, RouteResolveIn, RouteDecisionOut
 from .routing_service import resolve_route, serialize_registry_entry, upsert_registry_entry
 from .journey_models import JourneyStatusEvent
-from .journey_schemas import JourneyOut, JourneyUpdateIn
-from .journey_service import get_journey, list_journeys, update_journey
+from .journey_schemas import JourneyOut, JourneyUpdateIn, JourneyRouteResolveIn
+from .journey_service import get_journey, list_journeys, update_journey, resolve_journey_route
 
 Base.metadata.create_all(bind=engine)
 ensure_sqlite_schema_compatibility(engine)
@@ -69,3 +69,13 @@ def save_resort_registry_entry(payload: ResortRegistryIn, db: Session = Depends(
 @app.post("/api/v1/routes/resolve", response_model=RouteDecisionOut)
 def resolve_resort_route(payload: RouteResolveIn, db: Session = Depends(get_db)):
     return resolve_route(db, payload)
+
+ 
+@app.post("/api/v1/journeys/{journey_id}/resolve-route", response_model=JourneyOut)
+def resolve_guest_journey_route(
+    journey_id: int, payload: JourneyRouteResolveIn, db: Session = Depends(get_db)
+):
+    result = resolve_journey_route(db, journey_id, payload)
+    if result is None:
+        raise HTTPException(status_code=404, detail="Guest journey not found.")
+    return result
