@@ -12,9 +12,9 @@ from .journey_schemas import JourneyOut, JourneyUpdateIn, JourneyRouteResolveIn
 from .journey_service import get_journey, list_journeys, update_journey, resolve_journey_route
 from .outreach_models import CommunicationPreference, OutreachMessage, CommunicationAudit
 from .outreach_schemas import (CommunicationPreferenceIn, CommunicationPreferenceOut,
-    DraftOutreachIn, OutreachEditIn, ApproveOutreachIn, OutreachMessageOut)
+    DraftOutreachIn, DraftFinalOutcomeIn, OutreachEditIn, ApproveOutreachIn, OutreachMessageOut)
 from .outreach_service import (OutreachRuleError, get_preferences, update_preferences,
-    draft_outreach, edit_outreach, approve_outreach, simulate_send, stop_communications, list_outreach, list_communication_audit)
+    draft_outreach, draft_final_outcome, edit_outreach, approve_outreach, simulate_send, stop_communications, list_outreach, list_communication_audit)
 from .response_models import GuestResponse
 from .response_schemas import GuestResponseIn, GuestResponseOut
 from .response_service import GuestResponseRuleError, receive_guest_response, list_guest_responses
@@ -27,7 +27,7 @@ from .partner_service import (PartnerWorkflowError, create_partner_request, get_
 
 Base.metadata.create_all(bind=engine)
 ensure_sqlite_schema_compatibility(engine)
-app = FastAPI(title="The Greeter API", version="0.7.0",
+app = FastAPI(title="The Greeter API", version="0.8.0",
               description="Simulated reservation intake, deterministic routing and guest journey management for The Greeter POC.")
 
 @app.get("/api/health")
@@ -116,6 +116,17 @@ def put_journey_communication_preferences(journey_id: int, payload: Communicatio
 def create_journey_outreach_draft(journey_id: int, payload: DraftOutreachIn, db: Session = Depends(get_db)):
     try:
         result = draft_outreach(db, journey_id, payload)
+    except OutreachRuleError as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
+    if result is None:
+        raise HTTPException(status_code=404, detail="Guest journey not found.")
+    return result
+
+
+@app.post("/api/v1/journeys/{journey_id}/outcome/draft", response_model=OutreachMessageOut, status_code=status.HTTP_201_CREATED)
+def create_final_outcome_draft(journey_id: int, payload: DraftFinalOutcomeIn, db: Session = Depends(get_db)):
+    try:
+        result = draft_final_outcome(db, journey_id, payload)
     except OutreachRuleError as exc:
         raise HTTPException(status_code=409, detail=str(exc))
     if result is None:
