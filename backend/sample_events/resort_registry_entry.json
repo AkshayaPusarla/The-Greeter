@@ -1,0 +1,35 @@
+{
+  "resort_external_id": "willow-cove",
+  "resort_name": "The Willow Cove Resort",
+  "partner_name": "Willow Golf Desk",
+  "timezone": "America/New_York",
+  "route_type": "request_form",
+  "contact_method": "url",
+  "contact_value": "https://demo.invalid/request",
+  "operating_days": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+  ],
+  "opening_time": "07:00",
+  "closing_time": "18:00",
+  "required_fields": [
+    "preferred_day",
+    "preferred_time",
+    "player_count"
+  ],
+  "eligibility_rules": {
+    "min_players": 1,
+    "max_players": 4,
+    "member_only": false,
+    "handicap_required": false
+  },
+  "language": "en",
+  "active": true,
+  "verified": false,
+  "verification_notes": "Demo registry entry. Must be reviewed before enabling."
+}
