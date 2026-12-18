@@ -65,10 +65,10 @@ def draft_outreach(db: Session, journey_id: int, payload):
     channel = payload.channel
     if pref.stopped:
         raise OutreachRuleError("Global STOP is active; no outreach can be drafted.")
-    if not getattr(pref, f"{channel}_allowed"):
-        raise OutreachRuleError(f"{channel.upper()} permission has not been granted.")
     if pref.preferred_channel and pref.preferred_channel != channel:
         raise OutreachRuleError(f"The guest's preferred channel is {pref.preferred_channel.upper()}.")
+    if not getattr(pref, f"{channel}_allowed"):
+        raise OutreachRuleError(f"{channel.upper()} permission has not been granted.")
     if journey.status in ("reservation_cancelled", "closed", "experience_confirmed", "experience_declined"):
         raise OutreachRuleError("This journey is not eligible for guest outreach.")
     messages = db.scalars(select(OutreachMessage).where(OutreachMessage.journey_id == journey_id)
