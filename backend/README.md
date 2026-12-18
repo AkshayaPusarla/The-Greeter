@@ -37,3 +37,20 @@ Journey updates are local workflow data only. No outbound guest communication, p
 - Registry, eligibility, closed-hours and no-route outcomes are reflected in journey status and next action.
 
 A ready_for_routing journey is only ready for a human-reviewed next step. This endpoint does not send a partner request, open an external form, contact a desk or create a booking.
+
+## Phase 5 — Guest outreach preparation and approval
+- Communication preferences are journey-specific and default to no permission.
+- Email/SMS permissions and the preferred channel are checked before drafting. A journey uses one channel only.
+- Drafts are personalised with stored guest/resort data. The current safe draft composer uses deterministic templates; no external LLM provider is configured yet.
+- Drafts can be edited, then explicitly approved by a named operator. Only approved drafts can be marked as simulated-sent.
+- STOP is global across channels and blocks drafting, approval and simulated send. Preferences cannot re-enable a stopped journey.
+- A maximum of three touches and one follow-up are enforced. Outreach actions are audit logged. No real messages are sent.
+
+### Phase 5 endpoints
+- GET/PUT /api/v1/journeys/{journey_id}/communication-preferences
+- POST /api/v1/journeys/{journey_id}/outreach/drafts
+- GET /api/v1/journeys/{journey_id}/outreach
+- PATCH /api/v1/outreach/{message_id}
+- POST /api/v1/outreach/{message_id}/approve
+- POST /api/v1/outreach/{message_id}/simulate-send
+- POST /api/v1/journeys/{journey_id}/stop
