@@ -38,7 +38,7 @@ def ready_journey():
         "operating_days":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
         "opening_time":"07:00","closing_time":"18:00",
         "required_fields":["preferred_day","preferred_time"],"eligibility_rules":{"min_players":1,"max_players":4},
-        "language":"en","active":True,"verified":True}
+        "language":"en","active":True,"verified":True,"relationship_status":"active","relationship_evidence":"Signed agreement recorded in test fixture."}
     assert client.post("/api/v1/resort-registry", json=registry).status_code == 201
     assert client.patch(f"/api/v1/journeys/{journey_id}", json={"guest_details":{
         "preferred_day":"Saturday","preferred_time":"9AM","player_count":2}}).status_code == 200
@@ -56,6 +56,20 @@ def approve_and_submit(request_id):
     assert client.post(f"/api/v1/partner-requests/{request_id}/approve",
         json={"approved_by":"demo.operator"}).status_code == 200
     return client.post(f"/api/v1/partner-requests/{request_id}/simulate-submit")
+
+def test_link_route_does_not_create_a_partner_desk_request():
+    journey = ready_journey()
+    registry = client.get("/api/v1/resort-registry").json()[0]
+    registry["route_type"] = "partner_online"
+    registry["contact_method"] = "url"
+    registry["contact_value"] = "https://demo.invalid/partner"
+    assert client.post("/api/v1/resort-registry", json=registry).status_code == 201
+    resolved = client.post(f"/api/v1/journeys/{journey}/resolve-route", json={"requested_at":"2026-12-21T10:00:00-05:00"})
+    assert resolved.status_code == 200
+    response = create_request(journey)
+    assert response.status_code == 400
+    assert "does not create a partner desk request" in response.json()["detail"]
+
 
 def test_partner_request_is_prepared_from_verified_route_and_guest_data():
     journey = ready_journey()
