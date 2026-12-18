@@ -118,3 +118,15 @@ Resolve each journey against its resort's verified partner registry. Route outco
 - GET `/api/v1/reports/summary`
 - Optional query parameters: `from_date=YYYY-MM-DD`, `to_date=YYYY-MM-DD`
 
+
+
+## Seed the local demo database
+From the repository root, activate the virtual environment and run the backend seeder:
+```powershell
+.\.venv\Scripts\Activate.ps1
+cd backend
+python -m scripts.seed_demo_data
+```
+This creates 9 fictional resorts and registry entries, 20 guests/reservations/journeys, and linked demo communication preferences, outreach, guest responses, partner requests, desk decisions and audit history. Eight registry entries are verified; one is intentionally left for review. Demo contacts use `.example.test` and reserved fictional phone numbers. No real guest or partner is contacted and no real booking or payment is made.
+
+The seed script is idempotent: it skips if `DEMO-GTR-` reservations already exist and does not overwrite existing data. To reseed from scratch, back up anything needed and manually remove `database/the_greeter.db` before running it again.
