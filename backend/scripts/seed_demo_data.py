@@ -76,7 +76,7 @@ JOURNEY_CASES = [
     ("experience_declined", "communicate_guest_rejected_alternate", "ballot", "sms", "decline"),
     ("reservation_cancelled", "close_cancelled_journey", "email", None, None),
     ("awaiting_partner", "await_partner_desk_decision", "email", "email", "pending"),
-    ("awaiting_partner", "await_partner_desk_decision", "phone", "sms", "pending"),
+    ("no_route", "operator_review_alternative_process", "no_route", None, None),
     ("awaiting_guest_response", "await_guest_reply", "partner_online", "email", None),
     ("awaiting_guest_response", "await_guest_reply", "request_form", "sms", None),
     ("awaiting_guest_response", "await_guest_reply", "honors_golf", "email", None),
