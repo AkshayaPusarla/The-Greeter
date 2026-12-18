@@ -17,8 +17,17 @@ def override_db():
     finally:
         db.close()
 
-app.dependency_overrides[get_db] = override_db
 client = TestClient(app)
+
+@pytest.fixture(autouse=True)
+def use_test_database():
+    previous = app.dependency_overrides.get(get_db)
+    app.dependency_overrides[get_db] = override_db
+    yield
+    if previous is None:
+        app.dependency_overrides.pop(get_db, None)
+    else:
+        app.dependency_overrides[get_db] = previous
 
 @pytest.fixture(autouse=True)
 def clean_database():
