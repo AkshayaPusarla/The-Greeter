@@ -45,3 +45,22 @@ All data is local demo data. No real guest communication, live partner requests,
  
 ## Phase 4 — Journey-integrated route resolution
 Resolve each journey against its resort's verified partner registry. Route outcomes, missing guest details, eligibility and operating-hour checks are stored on the journey with a deterministic next action. A complete route becomes ready for human review; no partner communication or booking is performed.
+
+## Phase 5 — Guest outreach preparation and approval
+
+- Communication permissions default to denied; email and SMS must be explicitly enabled for each journey.
+- The guest's preferred channel is enforced. A journey cannot mix channels.
+- Outreach drafts are personalised from the journey's guest and resort details. The current draft composer uses a deterministic safe template; an external LLM provider is not configured in this POC yet.
+- Operators can edit drafts and must explicitly approve them before the simulated-send endpoint can run.
+- Global STOP disables both channels and blocks future drafting, approval and simulated sending. STOP cannot be reversed through the preferences endpoint.
+- The workflow enforces a maximum of three touches and at most one follow-up. Drafts, edits, approvals, STOP and simulated sends are audit logged.
+- All sending is simulated locally. No real guest messages are sent.
+
+### Phase 5 API
+- GET/PUT /api/v1/journeys/{journey_id}/communication-preferences
+- POST /api/v1/journeys/{journey_id}/outreach/drafts
+- GET /api/v1/journeys/{journey_id}/outreach
+- PATCH /api/v1/outreach/{message_id}
+- POST /api/v1/outreach/{message_id}/approve
+- POST /api/v1/outreach/{message_id}/simulate-send
+- POST /api/v1/journeys/{journey_id}/stop
