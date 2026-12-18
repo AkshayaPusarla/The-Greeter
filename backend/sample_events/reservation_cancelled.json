@@ -1,0 +1,14 @@
+{
+  "event_id": "evt-demo-0003",
+  "event_type": "reservation.cancelled",
+  "reservation_id": "stay-demo-1001",
+  "guest_name": "Olivia Bennett",
+  "guest_email": "olivia@example.com",
+  "guest_phone": "+1-555-0100",
+  "resort_id": "willow-cove",
+  "resort_name": "The Willow Cove Resort",
+  "resort_timezone": "America/New_York",
+  "check_in": "2026-12-21",
+  "check_out": "2026-12-25",
+  "source": "simulator"
+}
