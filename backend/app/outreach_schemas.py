@@ -21,6 +21,9 @@ class DraftOutreachIn(BaseModel):
     channel: Channel
     message_type: Literal["initial", "follow_up"] = "initial"
 
+class DraftFinalOutcomeIn(BaseModel):
+    channel: Channel
+
 class OutreachEditIn(BaseModel):
     subject: str | None = Field(default=None, max_length=200)
     body: str = Field(min_length=1, max_length=5000)
