@@ -6,9 +6,12 @@ class PartnerRequestCreateIn(BaseModel):
     requested_at: datetime
     operator_notes: str | None = Field(default=None, max_length=2000)
 
+    @field_validator("requested_at")
     @classmethod
-    def model_validate(cls, value, *args, **kwargs):
-        return super().model_validate(value, *args, **kwargs)
+    def require_timezone(cls, value):
+        if value.tzinfo is None or value.utcoffset() is None:
+            raise ValueError("requested_at must include a timezone offset.")
+        return value
 
 class PartnerRequestApproveIn(BaseModel):
     approved_by: str = Field(min_length=1, max_length=120)
