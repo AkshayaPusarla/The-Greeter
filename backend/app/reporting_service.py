@@ -76,7 +76,8 @@ def build_report_summary(db: Session, from_date: date | None = None, to_date: da
         row["route_type"] = route
         row["requests"] += len(requests_by_journey.get(journey.id, []))
         for request in requests_by_journey.get(journey.id, []):
-            decisions = decisions_by_request.get(request.id, [])
+            decisions = sorted(decisions_by_request.get(request.id, []),
+                               key=lambda x: (x.created_at, x.id))
             if decisions:
                 latest = decisions[-1].decision
                 row["confirmed"] += latest == "confirm"
