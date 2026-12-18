@@ -1,30 +1,45 @@
 # The Greeter
 
-A hospitality experience orchestration proof of concept. This repository currently contains the Modern Concierge frontend foundation.
+A hospitality experience orchestration proof of concept.
 
-## Run locally
+## Repository structure
 
-```bash
+- `frontend/` — React + TypeScript + Vite user interface.
+- `backend/` — FastAPI application, SQLAlchemy models, APIs and tests.
+- `database/` — local SQLite database file (created automatically at runtime).
+
+## Run the frontend (PowerShell)
+
+```powershell
+cd frontend
 npm install
 npm run dev
 ```
 
-## Build
+## Run the backend (PowerShell, in a second terminal)
 
-```bash
-npm run build
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+uvicorn app.main:app --reload
 ```
 
-## Backend (Phase 1)
+API docs: http://127.0.0.1:8000/docs
 
-The FastAPI backend accepts simulated reservation events, validates stay dates and event types, prevents duplicate event processing, and handles reservation creation, modification and cancellation. Data is stored locally in SQLite.
+## Run backend tests
 
-See [backend setup and API documentation](backend/README.md). Example payloads are in `backend/sample_events/`.
+From the repository root:
 
-## Current scope
+```powershell
+cd backend
+.\.venv\Scripts\Activate.ps1
+python -m pytest -v
+```
 
-The frontend includes an overview dashboard, guest journeys, fulfilment queue, communication hub, resort registry, insights and settings. The current screens use demo data and simulated interactions only. They do not send guest messages or create real partner bookings.
+## Phase 1 backend
 
-## Design direction
+The backend accepts simulated reservation events, validates event types and stay dates, prevents duplicate event processing, and handles reservation creation, modification and cancellation. Data is stored in `database/the_greeter.db`.
 
-Modern Concierge: warm ivory, muted sage, forest green, soft terracotta and bronze accents, editorial headings, readable operational typography and responsive layouts.
+Example payloads are in `backend/sample_events/`. All data is local demo data. No live resort systems, guest communications or bookings are contacted.
