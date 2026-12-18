@@ -112,6 +112,8 @@ def seed():
             db.add(ResortRegistryEntry(
                 resort_external_id=item["external_id"], resort_name=item["name"],
                 partner_name=item["partner"], timezone=item["timezone"], route_type=item["route"],
+                relationship_status="unconfirmed",
+                relationship_evidence="No commercial agreement evidence recorded; fictional demo pairing only.",
                 contact_method=item["method"], contact_value=item["contact"],
                 operating_days=dump(item["days"]), opening_time=item["open"], closing_time=item["close"],
                 required_fields=dump(["preferred_day", "preferred_time", "player_count"]),
@@ -129,11 +131,11 @@ def seed():
             # Keep each seeded journey's route aligned with the registry route it exercises.
             # Desk-decision demo cases use desk-task routes; link/ballot/walk-up cases
             # remain separate informational/guest-facing route examples.
+            case = JOURNEY_CASES[index]
+            journey_status, next_action, route_type, channel, partner_outcome = case
             resort_index = next((i for i, item in enumerate(RESORTS) if item["route"] == route_type), len(RESORTS) - 1)
             resort_data = RESORTS[resort_index]
             resort = resort_rows[resort_data["external_id"]]
-            case = JOURNEY_CASES[index]
-            journey_status, next_action, route_type, channel, partner_outcome = case
             stay_start = (NOW.date() + timedelta(days=45 + index * 2))
             stay_end = stay_start + timedelta(days=3)
             reservation_id = f"{DEMO_PREFIX}RSV-{index+1:04d}"
