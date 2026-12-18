@@ -350,3 +350,34 @@ table th,table td{font-size:13px;color:#293e30}
 .rule-note small{font-size:11px;color:#405346!important;line-height:1.5}
 @media(max-width:1100px){.journey-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.journey-row{flex-wrap:wrap}.journey-row .pill{margin-left:55px}.list-panel .panel-head h2{font-size:21px}}
+
+
+/* Communication Hub: one continuous vertical workflow, never side-by-side */
+.workflow-layout{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ gap:22px!important;
+ width:100%;
+}
+.workflow-layout>.workflow-main,
+.workflow-layout>.workflow-side{
+ width:100%!important;
+ min-width:0!important;
+ max-width:none!important;
+}
+.workflow-layout>.workflow-main{order:1}
+.workflow-layout>.workflow-side{order:2}
+.workflow-layout .workflow-section{width:100%}
+.workflow-layout .workflow-inline{align-items:flex-end}
+.workflow-layout .route-request-time{max-width:620px}
+.workflow-layout .message-card,
+.workflow-layout .response-card,
+.workflow-layout .request-card,
+.workflow-layout .route-result{width:100%}
+@media(max-width:700px){
+ .workflow-layout{gap:14px!important}
+ .workflow-layout .workflow-inline{align-items:stretch;flex-direction:column}
+ .workflow-layout .workflow-inline label,
+ .workflow-layout .workflow-inline button{width:100%}
+}
