@@ -103,3 +103,18 @@ A ready_for_routing journey is only ready for a human-reviewed next step. This e
 - GET `/api/v1/reports/summary`
 - Optional query parameters: `from_date=YYYY-MM-DD`, `to_date=YYYY-MM-DD`
 
+
+
+## Fictional demo dataset
+A repeatable local seed script creates interconnected fictional records for the UI and API demonstrations:
+- 9 fictional resorts and 9 resort/partner registry entries (8 verified, 1 deliberately left for registry review).
+- 20 fictional guests, reservations and guest journeys with varied workflow statuses.
+- Journey guest preferences, consent/channel preferences, simulated outreach and guest responses.
+- Partner requests, simulated partner desk confirmations/alternates/declines, communication audit entries and revenue examples in USD.
+- Contact details use reserved `.example.test` domains and fictional +1-555 numbers. No real partner or guest is contacted; no real tee time or payment is created.
+
+Run once from the `backend` directory with the project's virtual environment active:
+```powershell
+python -m scripts.seed_demo_data
+```
+The script creates the local SQLite schema if needed and is idempotent: if `DEMO-GTR-` reservations already exist, it skips the dataset rather than duplicating it. It does not delete or overwrite existing records. To start with a clean demo database, back up any data you need and remove `database/the_greeter.db` manually before running the seed script.
