@@ -55,6 +55,13 @@ def resolve_payload(**overrides):
     return RouteResolveIn(**payload)
 
 
+def test_relationship_is_unconfirmed_by_default(db):
+    payload = registry_payload(relationship_status="unconfirmed", verified=False)
+    entry = upsert_registry_entry(db, payload)
+    assert entry.relationship_status == "unconfirmed"
+    assert entry.verified is False
+
+
 def test_registry_entry_is_unverified_by_default(db):
     payload = registry_payload(verified=False)
     payload.verified = False
@@ -106,6 +113,13 @@ def test_route_decisions_are_audited(db):
     logs = db.scalars(select(RouteDecisionLog)).all()
     assert len(logs) == 1
     assert logs[0].decision == "route_selected"
+
+
+def test_registry_upsert_updates_relationship_evidence(db):
+    upsert_registry_entry(db, registry_payload())
+    updated = upsert_registry_entry(db, registry_payload(relationship_status="active", relationship_evidence="Signed resort agreement on file."))
+    assert updated.relationship_status == "active"
+    assert updated.relationship_evidence == "Signed resort agreement on file."
 
 
 def test_registry_upsert_updates_existing_entry(db):
