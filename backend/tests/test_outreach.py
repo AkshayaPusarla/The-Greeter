@@ -148,3 +148,16 @@ def test_outreach_list_and_unknown_journey():
     response = client.get(f"/api/v1/journeys/{journey_id}/outreach")
     assert response.status_code == 200
     assert len(response.json()) == 1
+
+
+def test_communication_audit_records_outreach_lifecycle():
+    journey_id = create_journey()
+    grant_email(journey_id)
+    draft = create_email_draft(journey_id).json()
+    client.patch(f"/api/v1/outreach/{draft['id']}", json={"body": "Edited demo message"})
+    client.post(f"/api/v1/outreach/{draft['id']}/approve", json={"approved_by": "audit.operator"})
+    client.post(f"/api/v1/outreach/{draft['id']}/simulate-send")
+    actions = [item["action"] for item in client.get(
+        f"/api/v1/journeys/{journey_id}/communication-audit"
+    ).json()]
+    assert actions == ["preferences_updated", "draft_created", "draft_edited", "message_approved", "simulated_send"]
