@@ -1,15 +1,16 @@
 # The Greeter API
 
-Local demo backend for Phase 1 reservation ingestion.
+Local demo backend for reservation intake and deterministic resort-partner routing.
 
 ## Setup (PowerShell)
 
+From the repository root, activate the existing virtual environment if available:
+
 ```powershell
-cd backend
-py -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-uvicorn app.main:app --reload
+python -m pip install -r backend/requirements.txt
+cd backend
+python -m uvicorn app.main:app --reload
 ```
 
 API docs: http://127.0.0.1:8000/docs
@@ -18,8 +19,13 @@ API docs: http://127.0.0.1:8000/docs
 
 - `GET /api/health` — demo API health check.
 - `POST /api/v1/reservations/events` — ingest a simulated reservation event.
-- `GET /api/v1/reservations` — list ingested reservations and their journey status.
+- `GET /api/v1/reservations` — list ingested reservations and journey status.
+- `GET /api/v1/resort-registry` — list resort/partner registry entries.
+- `POST /api/v1/resort-registry` — create or update a registry entry.
+- `POST /api/v1/routes/resolve` — run deterministic route and eligibility checks.
 
-Supported event types: `reservation.created`, `reservation.updated`, `reservation.cancelled`.
+Supported reservation events: `reservation.created`, `reservation.updated`, `reservation.cancelled`.
 
-All data is local demo data. No live resort systems, guest communications or bookings are contacted.
+Supported route types: `honors_golf`, `partner_online`, `request_form`, `phone`, `email`, `ballot`, `walk_up`, `member_desk`, `no_route`.
+
+Registry entries default to unverified. Only active, verified entries can produce a selected route. Route decisions are audited locally. All data is demo data: no live resort systems, guest communications, external forms or bookings are contacted.
