@@ -14,7 +14,7 @@ from .outreach_models import CommunicationPreference, OutreachMessage, Communica
 from .outreach_schemas import (CommunicationPreferenceIn, CommunicationPreferenceOut,
     DraftOutreachIn, OutreachEditIn, ApproveOutreachIn, OutreachMessageOut)
 from .outreach_service import (OutreachRuleError, get_preferences, update_preferences,
-    draft_outreach, edit_outreach, approve_outreach, simulate_send, stop_communications, list_outreach)
+    draft_outreach, edit_outreach, approve_outreach, simulate_send, stop_communications, list_outreach, list_communication_audit)
 
 Base.metadata.create_all(bind=engine)
 ensure_sqlite_schema_compatibility(engine)
@@ -153,6 +153,14 @@ def simulate_outreach_send(message_id: int, db: Session = Depends(get_db)):
 @app.post("/api/v1/journeys/{journey_id}/stop", response_model=CommunicationPreferenceOut)
 def stop_journey_communications(journey_id: int, db: Session = Depends(get_db)):
     result = stop_communications(db, journey_id)
+    if result is None:
+        raise HTTPException(status_code=404, detail="Guest journey not found.")
+    return result
+
+
+@app.get("/api/v1/journeys/{journey_id}/communication-audit")
+def get_journey_communication_audit(journey_id: int, db: Session = Depends(get_db)):
+    result = list_communication_audit(db, journey_id)
     if result is None:
         raise HTTPException(status_code=404, detail="Guest journey not found.")
     return result
