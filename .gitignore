@@ -1,0 +1,17 @@
+# JavaScript
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
+backend/.venv/
+*.py[cod]
+
+# Local database
+database/*.db
+database/*.db-shm
+database/*.db-wal
