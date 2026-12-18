@@ -61,11 +61,11 @@ def resolve_journey_route(db: Session, journey_id: int, payload):
         return None
 
     details = json.loads(row.guest_details or "{}")
-    player_count = details.get("player_count", 2)
+    raw_player_count = details.get("player_count")
     try:
-        player_count = int(player_count)
+        player_count = int(raw_player_count) if raw_player_count not in (None, "") else None
     except (TypeError, ValueError):
-        player_count = 0
+        player_count = None
 
     route_request = RouteResolveIn(
         resort_external_id=row.reservation.resort.external_id,
@@ -89,6 +89,9 @@ def resolve_journey_route(db: Session, journey_id: int, payload):
     elif decision["decision"] == "needs_registry_review":
         row.status = "needs_registry_review"
         row.next_action = "operator_verify_resort_registry"
+    elif decision["decision"] == "needs_guest_details":
+        row.status = "needs_guest_details"
+        row.next_action = "request_missing_guest_details"
     elif decision["decision"] == "outside_operating_hours":
         row.status = "outside_operating_hours"
         row.next_action = "request_another_time_or_review_hours"
